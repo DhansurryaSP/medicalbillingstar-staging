@@ -1,0 +1,445 @@
+/* =============================================================================
+   MedicalBillingStar — LAYOUT.CSS
+   Enterprise Front-End Architecture v1.0
+   Layer: Container System · Section System · Grid System · Layout Primitives
+   Depends on: base.css (CSS custom properties)
+   ============================================================================= */
+
+
+/* =============================================================================
+   1. CONTAINER SYSTEM
+   Strategy: 1440px standard center, 1600px wide for hero/marketing sections.
+   This matches enterprise-grade sites (R1 RCM, Waystar, Optum) while keeping
+   content comfortably readable and never feeling cramped.
+
+   Justification for width choices:
+   - 1200px: Classic desktop standard. Used for body content, cards, features.
+   - 1400px: Wide container — better use of 1440-1920px screens. Features/pricing.
+   - 1600px: XL — premium hero sections. Content fills the viewport edge-to-edge.
+   - 760px: Narrow — article/blog text. Line length stays under 75 characters.
+   ============================================================================= */
+
+/* — Base container behavior — */
+.container,
+.container-wide,
+.container-xl,
+.container-narrow,
+.container-sm {
+  width: 100%;
+  margin-inline: auto;           /* Horizontal centering */
+  padding-inline: var(--container-px);
+}
+
+/* — Standard Container (1200px) — */
+/* Used for: navigation, general sections, card grids, feature blocks */
+.container {
+  max-width: var(--container-base);   /* 1200px */
+}
+
+/* — Wide Container (1400px) — */
+/* Used for: service listings, pricing tables, wider feature grids */
+.container-wide {
+  max-width: var(--container-wide);   /* 1400px */
+}
+
+/* — XL Container (1600px) — */
+/* Used for: hero sections, large value proposition areas, marketing moments */
+.container-xl {
+  max-width: var(--container-xl);     /* 1600px */
+}
+
+/* — Small Container (960px) — */
+/* Used for: testimonial sections, compact content blocks, form containers */
+.container-sm {
+  max-width: var(--container-sm);     /* 960px */
+}
+
+/* — Narrow Container (760px) — */
+/* Used for: blog articles, legal pages, readable long-form prose */
+.container-narrow {
+  max-width: var(--container-narrow); /* 760px */
+}
+
+/* — Full Width (edge-to-edge) — */
+/* Used for: full-bleed background sections, hero backgrounds, banners */
+.container-full {
+  width: 100%;
+  padding-inline: 0;
+}
+
+/* — Flush (no padding, still centered) — */
+.container-flush {
+  width: 100%;
+  max-width: var(--container-base);
+  margin-inline: auto;
+  padding-inline: 0;
+}
+
+
+/* =============================================================================
+   2. SECTION SYSTEM
+   Consistent vertical rhythm across page sections.
+   Sections use padding to create breathing room between content blocks.
+   ============================================================================= */
+
+/* — Base Section — */
+.section {
+  padding-block: var(--space-xxl);     /* 96px top/bottom by default */
+  position: relative;
+}
+
+/* — Compact Section — */
+.section-sm {
+  padding-block: var(--space-xl);      /* 64px */
+}
+
+/* — Large Section — */
+.section-lg {
+  padding-block: var(--space-32);      /* 128px */
+}
+
+/* — Hero Section — */
+.section-hero {
+  padding-block: var(--space-hero);    /* 128px */
+  min-height: 80vh;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+/* — Section top/bottom overrides — */
+.section-pt-0 { padding-top: 0; }
+.section-pb-0 { padding-bottom: 0; }
+.section-pt-sm { padding-top: var(--space-xl); }
+.section-pb-sm { padding-bottom: var(--space-xl); }
+.section-pt-lg { padding-top: var(--space-32); }
+.section-pb-lg { padding-bottom: var(--space-32); }
+
+/* — Section background variants — */
+.section-white       { background-color: var(--color-bg-white); }
+.section-light       { background-color: var(--color-surface-2); }
+.section-muted       { background-color: var(--color-surface-3); }
+.section-primary     { background-color: var(--color-primary); }
+.section-dark        { background-color: var(--color-primary-900); }
+.section-gradient    { background: var(--color-bg-gradient); }
+.section-gradient-alt{ background: var(--color-bg-gradient-alt); }
+.section-accent-glow { background: var(--color-bg-accent-glow); }
+
+/* — Section header (title + subtitle block) — */
+.section-header {
+  margin-bottom: var(--space-xxl);
+  text-align: center;
+}
+
+.section-header.align-left {
+  text-align: left;
+}
+
+.section-header .section-title {
+  margin-bottom: var(--space-4);
+}
+
+.section-header .section-subtitle {
+  font-size: var(--fs-md);
+  color: var(--color-text-muted);
+  max-width: 680px;
+  margin-inline: auto;
+  line-height: var(--lh-relaxed);
+}
+
+.section-header.align-left .section-subtitle {
+  margin-inline: 0;
+}
+
+
+/* =============================================================================
+   3. GRID SYSTEM
+   CSS Grid-based — no dependency on frameworks.
+   Pattern: Use grid for 2D layout, flexbox for 1D (rows/stacks).
+   ============================================================================= */
+
+/* — Grid base — */
+.grid {
+  display: grid;
+  gap: var(--space-8);        /* 32px default gap */
+}
+
+/* — Column presets — */
+.grid-1  { grid-template-columns: 1fr; }
+.grid-2  { grid-template-columns: repeat(2, 1fr); }
+.grid-3  { grid-template-columns: repeat(3, 1fr); }
+.grid-4  { grid-template-columns: repeat(4, 1fr); }
+.grid-5  { grid-template-columns: repeat(5, 1fr); }
+.grid-6  { grid-template-columns: repeat(6, 1fr); }
+
+/* — Auto-fill grids (responsive without media queries) — */
+.grid-auto-sm  { grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); }
+.grid-auto-md  { grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); }
+.grid-auto-lg  { grid-template-columns: repeat(auto-fill, minmax(360px, 1fr)); }
+
+/* — Named layout grids — */
+/* Asymmetric layouts common in RCM/SaaS hero sections */
+.grid-60-40  { grid-template-columns: 60fr 40fr; }
+.grid-40-60  { grid-template-columns: 40fr 60fr; }
+.grid-50-50  { grid-template-columns: 1fr 1fr; }
+.grid-sidebar { grid-template-columns: 280px 1fr; }
+.grid-sidebar-right { grid-template-columns: 1fr 280px; }
+.grid-sidebar-wide { grid-template-columns: 340px 1fr; }
+
+/* — Gap variants — */
+.gap-xs   { gap: var(--space-xs); }
+.gap-sm   { gap: var(--space-sm); }
+.gap-md   { gap: var(--space-md); }
+.gap-lg   { gap: var(--space-lg); }
+.gap-xl   { gap: var(--space-xl); }
+.gap-xxl  { gap: var(--space-xxl); }
+.gap-0    { gap: 0; }
+.col-gap-md  { column-gap: var(--space-md); }
+.col-gap-lg  { column-gap: var(--space-lg); }
+.row-gap-md  { row-gap: var(--space-md); }
+.row-gap-lg  { row-gap: var(--space-lg); }
+
+/* — Grid alignment — */
+.grid-center   { place-items: center; }
+.grid-top      { align-items: start; }
+.grid-bottom   { align-items: end; }
+.grid-stretch  { align-items: stretch; }
+
+/* — Grid span utilities — */
+.col-span-2    { grid-column: span 2; }
+.col-span-3    { grid-column: span 3; }
+.col-span-full { grid-column: 1 / -1; }
+.row-span-2    { grid-row: span 2; }
+
+
+/* =============================================================================
+   4. FLEXBOX LAYOUT UTILITIES
+   For single-axis/component-level layout
+   ============================================================================= */
+
+.flex           { display: flex; }
+.flex-col       { display: flex; flex-direction: column; }
+.flex-row       { display: flex; flex-direction: row; }
+.flex-wrap      { flex-wrap: wrap; }
+.flex-nowrap    { flex-wrap: nowrap; }
+.flex-1         { flex: 1; }
+.flex-auto      { flex: 1 1 auto; }
+.flex-none      { flex: none; }
+.flex-shrink-0  { flex-shrink: 0; }
+.flex-grow      { flex-grow: 1; }
+
+/* — Justify — */
+.justify-start   { justify-content: flex-start; }
+.justify-end     { justify-content: flex-end; }
+.justify-center  { justify-content: center; }
+.justify-between { justify-content: space-between; }
+.justify-around  { justify-content: space-around; }
+.justify-evenly  { justify-content: space-evenly; }
+
+/* — Align — */
+.items-start    { align-items: flex-start; }
+.items-end      { align-items: flex-end; }
+.items-center   { align-items: center; }
+.items-stretch  { align-items: stretch; }
+.items-baseline { align-items: baseline; }
+.self-center    { align-self: center; }
+.self-start     { align-self: flex-start; }
+.self-end       { align-self: flex-end; }
+.self-stretch   { align-self: stretch; }
+
+/* — Common flex combos — */
+.flex-center {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.flex-between {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.flex-start {
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+}
+
+.stack {
+  display: flex;
+  flex-direction: column;
+}
+
+.stack-sm  { display: flex; flex-direction: column; gap: var(--space-sm); }
+.stack-md  { display: flex; flex-direction: column; gap: var(--space-md); }
+.stack-lg  { display: flex; flex-direction: column; gap: var(--space-lg); }
+
+.inline-flex  { display: inline-flex; }
+.inline-flex-center {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-xs);
+}
+
+
+/* =============================================================================
+   5. PAGE LAYOUT WRAPPERS
+   Top-level structural elements
+   ============================================================================= */
+
+/* — Site wrapper — */
+#site-wrapper,
+.site-wrapper {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+  overflow: hidden;
+}
+
+/* — Main content — */
+#main-content,
+.main-content {
+  flex: 1;
+}
+
+/* — Page header pinned at top — */
+.site-header {
+  position: sticky;
+  top: 0;
+  z-index: var(--z-sticky);
+  width: 100%;
+  background-color: var(--color-bg-white);
+  border-bottom: var(--border-width-thin) solid var(--color-border-light);
+  box-shadow: var(--shadow-nav);
+  transition: background-color var(--transition-base), box-shadow var(--transition-base);
+}
+
+.site-header.scrolled {
+  box-shadow: var(--shadow-lg);
+}
+
+/* — Transparent header variant (for dark hero sections) — */
+.site-header.header-transparent {
+  background-color: transparent;
+  border-bottom-color: rgba(255, 255, 255, 0.15);
+  box-shadow: none;
+}
+
+.site-header.header-transparent.scrolled {
+  background-color: var(--color-primary-900);
+  box-shadow: var(--shadow-lg);
+}
+
+/* — Footer — */
+.site-footer {
+  background-color: var(--color-primary-900);
+  color: var(--color-text-inverse);
+}
+
+/* — Two-column page layout — */
+.layout-with-sidebar {
+  display: grid;
+  grid-template-columns: 1fr 300px;
+  gap: var(--space-xl);
+  align-items: start;
+}
+
+.layout-with-sidebar-left {
+  display: grid;
+  grid-template-columns: 300px 1fr;
+  gap: var(--space-xl);
+  align-items: start;
+}
+
+
+/* =============================================================================
+   6. POSITION UTILITIES
+   ============================================================================= */
+
+.relative   { position: relative; }
+.absolute   { position: absolute; }
+.fixed      { position: fixed; }
+.sticky     { position: sticky; top: 0; }
+.inset-0    { inset: 0; }
+.z-raised   { z-index: var(--z-raised); }
+.z-dropdown { z-index: var(--z-dropdown); }
+
+/* — Centering absolute elements — */
+.abs-center {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+}
+
+/* — Full-cover overlays — */
+.overlay {
+  position: absolute;
+  inset: 0;
+  z-index: var(--z-raised);
+}
+
+.overlay-dark {
+  background-color: var(--color-overlay-dark);
+}
+
+.overlay-medium {
+  background-color: var(--color-overlay-medium);
+}
+
+.overlay-gradient {
+  background: linear-gradient(
+    to right,
+    var(--color-overlay-heavy) 30%,
+    var(--color-overlay-light) 100%
+  );
+}
+
+
+/* =============================================================================
+   7. ASPECT RATIO HELPERS
+   ============================================================================= */
+
+.aspect-square    { aspect-ratio: 1 / 1; }
+.aspect-video     { aspect-ratio: 16 / 9; }
+.aspect-portrait  { aspect-ratio: 3 / 4; }
+.aspect-wide      { aspect-ratio: 21 / 9; }
+.aspect-hero      { aspect-ratio: 2 / 1; }
+
+
+/* =============================================================================
+   8. OVERFLOW & VISIBILITY
+   ============================================================================= */
+
+.overflow-hidden  { overflow: hidden; }
+.overflow-auto    { overflow: auto; }
+.overflow-clip    { overflow: clip; }
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border-width: 0;
+}
+
+.not-sr-only {
+  position: static;
+  width: auto;
+  height: auto;
+  padding: 0;
+  margin: 0;
+  overflow: visible;
+  clip: auto;
+  white-space: normal;
+}
+
+
+/* =============================================================================
+   END layout.css
+   ============================================================================= */

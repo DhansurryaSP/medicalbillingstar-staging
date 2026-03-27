@@ -1,0 +1,1239 @@
+/* =============================================================================
+   MedicalBillingStar — header.css
+   Planhat-exact header replication
+   Architecture: transparent fixed header · dark full-width mega menus
+   Namespace: .mbs-header · .mbs-nav · .mbs-mega · .mbs-overlay · .mbs-mobile-*
+   ============================================================================= */
+
+
+/* =============================================================================
+   1. HEADER TOKENS
+   All header-specific design values in one place for easy tuning.
+   ============================================================================= */
+
+:root {
+  /* — Header shell — */
+  --mbs-header-height:              68px;
+  --mbs-header-z:                   1000;
+
+  /* — Transparent state (default — over dark hero) — */
+  --mbs-header-bg-transparent:      transparent;
+  --mbs-header-border-transparent:  rgba(255, 255, 255, 0.10);
+  --mbs-header-shadow-transparent:  none;
+
+  /* — Scrolled state (white glass — clean) — */
+  --mbs-header-bg-scrolled:         rgba(255, 255, 255, 0.97);
+  --mbs-header-border-scrolled:     rgba(0, 0, 0, 0.06);
+  --mbs-header-shadow-scrolled:     0 1px 0 rgba(0, 0, 0, 0.04), 0 4px 20px rgba(0, 0, 0, 0.06);
+  --mbs-header-blur:                blur(24px) saturate(180%);
+
+  /* — Logo — */
+  --mbs-logo-color:                 #ffffff;
+  --mbs-logo-size:                  18px;
+  --mbs-logo-weight:                600;
+  --mbs-logo-star-color:            #B8602A;
+
+  /* — Nav triggers — */
+  --mbs-nav-color:                  rgba(255, 255, 255, 0.78);
+  --mbs-nav-color-hover:            rgba(255, 255, 255, 1.00);
+  --mbs-nav-size:                   14.5px;
+  --mbs-nav-weight:                 400;
+  --mbs-nav-gap:                    36px;
+
+  /* — LOG IN button — */
+  --mbs-login-border:               rgba(255, 255, 255, 0.35);
+  --mbs-login-color:                rgba(255, 255, 255, 0.85);
+  --mbs-login-color-hover:          #ffffff;
+
+  /* — REQUEST A DEMO button — */
+  --mbs-demo-bg:                    #ffffff;
+  --mbs-demo-color:                 #111111;
+  --mbs-demo-bg-hover:              #f0f0f0;
+
+  /* — Mega menu shell — */
+  --mbs-mega-bg:                    rgba(12, 12, 12, 0.96);
+  --mbs-mega-border-top:            rgba(255, 255, 255, 0.08);
+  --mbs-mega-blur:                  blur(24px) saturate(140%);
+  --mbs-mega-z:                     999;
+  --mbs-mega-inner-max:             1400px;
+  --mbs-mega-py:                    48px;
+  --mbs-mega-grid-cols:             240px 240px 220px 1fr;
+  --mbs-mega-col-gap:               32px;
+
+  /* — Mega group labels — */
+  --mbs-label-color:                rgba(255, 255, 255, 0.42);
+  --mbs-label-size:                 11px;
+  --mbs-label-tracking:             0.08em;
+
+  /* — Mega primary links (large) — */
+  --mbs-primary-link-size:          clamp(22px, 1.75vw, 26px);
+  --mbs-primary-link-weight:        400;
+  --mbs-primary-link-color:         rgba(255, 255, 255, 0.92);
+  --mbs-primary-link-color-hover:   #ffffff;
+  --mbs-primary-link-gap:           14px;
+
+  /* — Mega secondary links (small) — */
+  --mbs-secondary-link-size:        15px;
+  --mbs-secondary-link-weight:      400;
+  --mbs-secondary-link-color:       rgba(255, 255, 255, 0.65);
+  --mbs-secondary-link-color-hover: rgba(255, 255, 255, 0.95);
+  --mbs-secondary-link-gap:         12px;
+
+  /* — Dim-others opacity — */
+  --mbs-link-dim-opacity:           0.35;
+
+  /* — Separator line — */
+  --mbs-separator-color:            rgba(255, 255, 255, 0.12);
+
+  /* — Description column — */
+  --mbs-desc-color:                 rgba(255, 255, 255, 0.48);
+  --mbs-desc-size:                  14px;
+
+  /* — Spotlight panel — */
+  --mbs-spotlight-bg:               rgba(255, 255, 255, 0.05);
+  --mbs-spotlight-border:           rgba(255, 255, 255, 0.10);
+  --mbs-spotlight-label-color:      rgba(255, 255, 255, 0.35);
+  --mbs-spotlight-title-color:      rgba(255, 255, 255, 0.90);
+  --mbs-spotlight-desc-color:       rgba(255, 255, 255, 0.55);
+  --mbs-spotlight-meta-color:       rgba(255, 255, 255, 0.38);
+  --mbs-spotlight-img-bg:           rgba(255, 255, 255, 0.08);
+
+  /* — Page overlay — */
+  --mbs-overlay-bg:                 rgba(8, 8, 8, 0.78);
+  --mbs-overlay-z:                  998;
+
+  /* — Mega animation (premium feel) — */
+  --mbs-mega-duration:              340ms;
+  --mbs-mega-easing:                cubic-bezier(0.22, 0.68, 0.00, 1.0);
+
+  /* — Mobile drawer — */
+  --mbs-drawer-bg:                  #0d0d0d;
+  --mbs-drawer-border:              rgba(255, 255, 255, 0.08);
+  --mbs-drawer-z:                   1100;
+}
+
+
+/* =============================================================================
+   2. HEADER SHELL
+   Fixed at top · 68px height · full-width · transparent default
+   ============================================================================= */
+
+.mbs-header {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: var(--mbs-header-z);
+  /* No background — completely transparent over hero */
+}
+
+/* — Inner bar (flex row — logo | nav | actions | hamburger) — */
+.mbs-header__bar {
+  display: flex;
+  align-items: center;
+  height: var(--mbs-header-height);
+  padding-inline: 32px;
+  background-color: var(--mbs-header-bg-transparent);
+  border-bottom: 1px solid var(--mbs-header-border-transparent);
+  box-shadow: var(--mbs-header-shadow-transparent);
+  transition:
+    background-color 420ms cubic-bezier(0.22, 0.68, 0.00, 1.0),
+    border-color 420ms cubic-bezier(0.22, 0.68, 0.00, 1.0),
+    box-shadow 420ms cubic-bezier(0.22, 0.68, 0.00, 1.0),
+    backdrop-filter 420ms ease,
+    -webkit-backdrop-filter 420ms ease;
+}
+
+/* — Scrolled state — dark semi-transparent glass — */
+.mbs-header.is-scrolled .mbs-header__bar {
+  background-color: var(--mbs-header-bg-scrolled);
+  border-bottom-color: var(--mbs-header-border-scrolled);
+  box-shadow: var(--mbs-header-shadow-scrolled);
+  -webkit-backdrop-filter: var(--mbs-header-blur);
+  backdrop-filter: var(--mbs-header-blur);
+}
+
+/* — Scrolled: dark-on-white (white glass background) — */
+
+/* Logo text → dark */
+.mbs-header.is-scrolled .mbs-header__logo-wordmark {
+  color: #111111;
+}
+
+/* Star stays warm copper always */
+.mbs-header.is-scrolled .mbs-logo-star {
+  color: #B8602A;
+}
+
+/* Nav triggers → dark charcoal */
+.mbs-header.is-scrolled .mbs-nav__trigger {
+  color: rgba(0, 0, 0, 0.60);
+}
+.mbs-header.is-scrolled .mbs-nav__trigger:hover,
+.mbs-header.is-scrolled .mbs-nav__item--has-mega.is-active .mbs-nav__trigger {
+  color: #111111;
+}
+
+/* Nav trigger underline → dark on scrolled */
+.mbs-header.is-scrolled .mbs-nav__trigger::after {
+  background: rgba(0, 0, 0, 0.35);
+}
+
+/* Plain nav link (Pricing) → dark */
+.mbs-header.is-scrolled .mbs-nav__link {
+  color: rgba(0, 0, 0, 0.60);
+}
+.mbs-header.is-scrolled .mbs-nav__link:hover {
+  color: #111111;
+}
+
+/* Nav indicator → dark */
+.mbs-header.is-scrolled .mbs-nav__indicator {
+  color: rgba(0, 0, 0, 0.40);
+}
+
+/* LOG IN button → dark border + dark text */
+.mbs-header.is-scrolled .mbs-btn-login {
+  border-color: rgba(0, 0, 0, 0.15);
+  color: rgba(0, 0, 0, 0.70);
+}
+.mbs-header.is-scrolled .mbs-btn-login:hover {
+  border-color: rgba(0, 0, 0, 0.30);
+  background: rgba(0, 0, 0, 0.04);
+  color: #111111;
+}
+
+/* REQUEST A DEMO → stays dark on white glass — no change needed */
+.mbs-header.is-scrolled .mbs-btn-demo {
+  background-color: #1A1714;
+  color: #ffffff;
+}
+.mbs-header.is-scrolled .mbs-btn-demo:hover {
+  background-color: #2A2520;
+}
+
+/* Hamburger lines → dark */
+.mbs-header.is-scrolled .mbs-hamburger__line {
+  background-color: rgba(0, 0, 0, 0.70);
+}
+
+
+/* =============================================================================
+   3. LOGO
+   ============================================================================= */
+
+.mbs-header__logo {
+  display: inline-flex;
+  align-items: center;
+  text-decoration: none;
+  flex-shrink: 0;
+  margin-right: 48px;
+}
+
+.mbs-header__logo-wordmark {
+  font-size: var(--mbs-logo-size);
+  font-weight: var(--mbs-logo-weight);
+  color: var(--mbs-logo-color);
+  letter-spacing: -0.01em;
+  line-height: 1;
+  white-space: nowrap;
+  transition: color 420ms cubic-bezier(0.22, 0.68, 0.00, 1.0), opacity 200ms ease;
+}
+
+.mbs-header__logo:hover .mbs-header__logo-wordmark {
+  opacity: 0.85;
+}
+
+/* The star glyph — always orange */
+.mbs-logo-star {
+  color: var(--mbs-logo-star-color);
+  font-style: normal;
+  display: inline;
+}
+
+
+/* =============================================================================
+   4. PRIMARY NAV
+   ============================================================================= */
+
+.mbs-header__nav {
+  flex: 1;
+}
+
+.mbs-nav__list {
+  display: flex;
+  align-items: center;
+  justify-content: end;
+  gap: var(--mbs-nav-gap);
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.mbs-nav__item {
+  position: static; /* Mega is positioned relative to viewport, not this */
+}
+
+
+/* — Nav trigger buttons (items with mega menus) — */
+.mbs-nav__trigger {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  background: none;
+  border: none;
+  padding: 0;
+  cursor: pointer;
+  position: relative;
+  font-size: var(--mbs-nav-size);
+  font-weight: var(--mbs-nav-weight);
+  color: var(--mbs-nav-color);
+  font-family: inherit;
+  line-height: 1;
+  white-space: nowrap;
+  transition: color 220ms cubic-bezier(0.22, 0.68, 0.00, 1.0);
+  -webkit-font-smoothing: antialiased;
+}
+
+.mbs-nav__trigger:hover,
+.mbs-nav__trigger:focus-visible {
+  color: var(--mbs-nav-color-hover);
+  outline: none;
+}
+
+/* Subtle underline reveal on hover */
+.mbs-nav__trigger::after {
+  content: '';
+  position: absolute;
+  bottom: -2px;
+  left: 50%;
+  width: 0;
+  height: 1px;
+  background: rgba(0, 0, 0, 0.35);
+  transition: width 280ms cubic-bezier(0.22, 0.68, 0.00, 1.0), left 280ms cubic-bezier(0.22, 0.68, 0.00, 1.0);
+}
+
+.mbs-nav__trigger:hover::after,
+.mbs-nav__item--has-mega.is-active .mbs-nav__trigger::after {
+  width: 100%;
+  left: 0;
+}
+
+/* — Active state when mega is open — */
+.mbs-nav__item--has-mega.is-active .mbs-nav__trigger {
+  color: var(--mbs-nav-color-hover);
+}
+
+/* — +/– indicator — */
+.mbs-nav__indicator {
+  font-size: 14px;
+  font-weight: 300;
+  line-height: 1;
+  display: inline-block;
+  transition: transform 160ms ease;
+  min-width: 10px;
+}
+
+.mbs-nav__item--has-mega.is-active .mbs-nav__indicator {
+  /* JS swaps + to – */
+}
+
+/* — Plain nav link (Pricing) — */
+.mbs-nav__link {
+  display: inline-block;
+  font-size: var(--mbs-nav-size);
+  font-weight: var(--mbs-nav-weight);
+  color: var(--mbs-nav-color);
+  text-decoration: none;
+  line-height: 1;
+  white-space: nowrap;
+  transition: color 220ms cubic-bezier(0.22, 0.68, 0.00, 1.0);
+  -webkit-font-smoothing: antialiased;
+}
+
+.mbs-nav__link:hover,
+.mbs-nav__link:focus-visible {
+  color: var(--mbs-nav-color-hover);
+  outline: none;
+}
+
+
+/* =============================================================================
+   5. HEADER ACTION BUTTONS
+   LOG IN (ghost) · REQUEST A DEMO (white filled)
+   ============================================================================= */
+
+.mbs-header__actions {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex-shrink: 0;
+  margin-left: 32px;
+}
+
+/* — LOG IN — ghost border — */
+.mbs-btn-login {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  height: 36px;
+  padding-inline: 18px;
+  border: 1px solid var(--mbs-login-border);
+  border-radius: 4px;
+  background: transparent;
+  color: var(--mbs-login-color);
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  text-decoration: none;
+  white-space: nowrap;
+  cursor: pointer;
+  transition:
+    border-color 160ms ease,
+    color 160ms ease,
+    background-color 160ms ease;
+  -webkit-font-smoothing: antialiased;
+}
+
+.mbs-btn-login:hover {
+  border-color: rgba(255, 255, 255, 0.65);
+  color: var(--mbs-login-color-hover);
+  background: rgba(255, 255, 255, 0.05);
+}
+
+/* — REQUEST A DEMO — white fill, dark text — */
+.mbs-btn-demo {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  height: 36px;
+  padding-inline: 20px;
+  border-radius: 4px;
+  background-color: var(--mbs-demo-bg);
+  color: var(--mbs-demo-color);
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  text-decoration: none;
+  white-space: nowrap;
+  cursor: pointer;
+  transition: background-color 160ms ease;
+  -webkit-font-smoothing: antialiased;
+}
+
+.mbs-btn-demo:hover {
+  background-color: var(--mbs-demo-bg-hover);
+}
+
+
+/* =============================================================================
+   6. MOBILE HAMBURGER
+   Hidden on desktop · visible on mobile
+   ============================================================================= */
+
+.mbs-hamburger {
+  display: none;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  gap: 5px;
+  width: 40px;
+  height: 40px;
+  background: none;
+  border: none;
+  cursor: pointer;
+  padding: 0;
+  margin-left: 16px;
+  flex-shrink: 0;
+}
+
+.mbs-hamburger__line {
+  display: block;
+  width: 22px;
+  height: 1.5px;
+  background-color: rgba(255, 255, 255, 0.85);
+  border-radius: 1px;
+  transition: transform 240ms ease, opacity 200ms ease;
+}
+
+/* Animate to X when drawer is open */
+.mbs-hamburger.is-active .mbs-hamburger__line:nth-child(1) {
+  transform: translateY(6.5px) rotate(45deg);
+}
+.mbs-hamburger.is-active .mbs-hamburger__line:nth-child(2) {
+  opacity: 0;
+  transform: scaleX(0);
+}
+.mbs-hamburger.is-active .mbs-hamburger__line:nth-child(3) {
+  transform: translateY(-6.5px) rotate(-45deg);
+}
+
+
+/* =============================================================================
+   7. MEGA MENUS
+   Full-viewport-width dark panels
+   Fixed: top = header height · left: 0 · right: 0
+   Open/close via opacity + translateY transition
+   ============================================================================= */
+
+.mbs-mega {
+  position: fixed;
+  top: var(--mbs-header-height);
+  left: 0;
+  right: 0;
+  z-index: var(--mbs-mega-z);
+
+  background-color: var(--mbs-mega-bg);
+  -webkit-backdrop-filter: var(--mbs-mega-blur);
+  backdrop-filter: var(--mbs-mega-blur);
+  border-top: 1px solid var(--mbs-mega-border-top);
+
+  /* Default: hidden — fade + slight upward translate + blur */
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  transform: translateY(-10px);
+  filter: blur(4px);
+
+  transition:
+    opacity var(--mbs-mega-duration) var(--mbs-mega-easing),
+    transform var(--mbs-mega-duration) var(--mbs-mega-easing),
+    filter var(--mbs-mega-duration) var(--mbs-mega-easing),
+    visibility 0ms linear var(--mbs-mega-duration);
+}
+
+/* — Open state — */
+.mbs-mega.is-open {
+  opacity: 1;
+  visibility: visible;
+  pointer-events: auto;
+  transform: translateY(0);
+  filter: blur(0px);
+  transition:
+    opacity var(--mbs-mega-duration) var(--mbs-mega-easing),
+    transform var(--mbs-mega-duration) var(--mbs-mega-easing),
+    filter var(--mbs-mega-duration) var(--mbs-mega-easing),
+    visibility 0ms linear 0ms;
+}
+
+/* ─── INNER CONTENT STAGGER ANIMATIONS ─────────────────────────── */
+/* Each column fades/slides up with a staggered delay */
+
+.mbs-mega__col {
+  opacity: 0;
+  transform: translateY(12px);
+  transition:
+    opacity 380ms cubic-bezier(0.22, 0.68, 0.00, 1.0),
+    transform 380ms cubic-bezier(0.22, 0.68, 0.00, 1.0);
+}
+
+.mbs-mega.is-open .mbs-mega__col {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* Staggered delays per column */
+.mbs-mega.is-open .mbs-mega__col:nth-child(1) { transition-delay: 60ms; }
+.mbs-mega.is-open .mbs-mega__col:nth-child(2) { transition-delay: 120ms; }
+.mbs-mega.is-open .mbs-mega__col:nth-child(3) { transition-delay: 180ms; }
+.mbs-mega.is-open .mbs-mega__col:nth-child(4) { transition-delay: 240ms; }
+
+/* Reset delay on close for instant hide */
+.mbs-mega:not(.is-open) .mbs-mega__col {
+  transition-delay: 0ms;
+}
+
+/* Individual link items stagger — soft fade in */
+/* Note: uses wrapper li to avoid conflicting with dim-others hover opacity */
+.mbs-mega__primary-links > li,
+.mbs-mega__secondary-links > li {
+  opacity: 0;
+  transform: translateY(6px);
+  transition:
+    opacity 300ms cubic-bezier(0.22, 0.68, 0.00, 1.0),
+    transform 300ms cubic-bezier(0.22, 0.68, 0.00, 1.0);
+    display: flex;
+    align-items: flex-end;
+    gap: 5px;
+}
+
+.mbs-mega.is-open .mbs-mega__primary-links > li,
+.mbs-mega.is-open .mbs-mega__secondary-links > li {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* Stagger individual link items within their column */
+/* Primary links (col 1) */
+.mbs-mega.is-open .mbs-mega__col--primary .mbs-mega__primary-links > li:nth-child(1) { transition-delay: 100ms; }
+.mbs-mega.is-open .mbs-mega__col--primary .mbs-mega__primary-links > li:nth-child(2) { transition-delay: 140ms; }
+.mbs-mega.is-open .mbs-mega__col--primary .mbs-mega__primary-links > li:nth-child(3) { transition-delay: 180ms; }
+.mbs-mega.is-open .mbs-mega__col--primary .mbs-mega__primary-links > li:nth-child(4) { transition-delay: 220ms; }
+.mbs-mega.is-open .mbs-mega__col--primary .mbs-mega__primary-links > li:nth-child(5) { transition-delay: 260ms; }
+.mbs-mega.is-open .mbs-mega__col--primary .mbs-mega__primary-links > li:nth-child(6) { transition-delay: 300ms; }
+
+/* Secondary links (col 2) */
+.mbs-mega.is-open .mbs-mega__col--secondary .mbs-mega__secondary-links > li:nth-child(1) { transition-delay: 160ms; }
+.mbs-mega.is-open .mbs-mega__col--secondary .mbs-mega__secondary-links > li:nth-child(2) { transition-delay: 190ms; }
+.mbs-mega.is-open .mbs-mega__col--secondary .mbs-mega__secondary-links > li:nth-child(3) { transition-delay: 220ms; }
+.mbs-mega.is-open .mbs-mega__col--secondary .mbs-mega__secondary-links > li:nth-child(4) { transition-delay: 250ms; }
+.mbs-mega.is-open .mbs-mega__col--secondary .mbs-mega__secondary-links > li:nth-child(5) { transition-delay: 280ms; }
+.mbs-mega.is-open .mbs-mega__col--secondary .mbs-mega__secondary-links > li:nth-child(6) { transition-delay: 310ms; }
+
+/* Spotlight smooth reveal */
+.mbs-mega__spotlight {
+  opacity: 0;
+  transform: translateY(8px) scale(0.98);
+  transition:
+    opacity 400ms cubic-bezier(0.22, 0.68, 0.00, 1.0),
+    transform 400ms cubic-bezier(0.22, 0.68, 0.00, 1.0),
+    background-color 200ms ease,
+    border-color 200ms ease;
+}
+
+.mbs-mega.is-open .mbs-mega__spotlight {
+  opacity: 1;
+  transform: translateY(0) scale(1);
+  transition-delay: 200ms;
+}
+
+.mbs-mega:not(.is-open) .mbs-mega__spotlight {
+  transition-delay: 0ms;
+}
+
+/* Reset link stagger on close */
+.mbs-mega:not(.is-open) .mbs-mega__primary-links > li,
+.mbs-mega:not(.is-open) .mbs-mega__secondary-links > li {
+  transition-delay: 0ms;
+}
+
+/* — Inner wrapper — centered, constrained width — */
+.mbs-mega__inner {
+  max-width: var(--mbs-mega-inner-max);
+  margin-inline: auto;
+  padding-inline: 32px;
+  padding-block: var(--mbs-mega-py);
+}
+
+/* — 4-column grid — */
+.mbs-mega__grid {
+  display: grid;
+  grid-template-columns: var(--mbs-mega-grid-cols);
+  gap: var(--mbs-mega-col-gap);
+  align-items: start;
+}
+
+
+/* =============================================================================
+   8. MEGA COLUMN VARIANTS
+   ============================================================================= */
+
+/* — Primary col (large links) — */
+.mbs-mega__col--primary {
+  /* Inherits grid cell */
+}
+
+/* — Secondary col (small links) — */
+.mbs-mega__col--secondary {
+  padding-top: 0;
+}
+
+/* — Spotlight col — */
+.mbs-mega__col--spotlight {
+  /* Spotlight panel fills this cell */
+}
+
+/* — Description col — */
+.mbs-mega__col--desc {
+  display: flex;
+  align-items: flex-start;
+  padding-top: 28px;
+}
+
+
+/* =============================================================================
+   9. COLUMN GROUP LABELS
+   Uppercase · 11px · muted · ↘ arrow
+   ============================================================================= */
+
+.mbs-mega__group-label {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  font-size: var(--mbs-label-size);
+  font-weight: 600;
+  color: var(--mbs-label-color);
+  letter-spacing: var(--mbs-label-tracking);
+  text-transform: uppercase;
+  margin: 0 0 16px 0;
+  line-height: 1;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* Extra top spacing for second group label in same column */
+.mbs-mega__group-label--spaced {
+  margin-top: 28px;
+}
+
+/* ↘ diagonal arrow */
+.mbs-mega__arrow {
+  font-size: 12px;
+  color: var(--mbs-label-color);
+  line-height: 1;
+}
+
+
+/* =============================================================================
+   10. PRIMARY LINKS (large, Column 1)
+   ============================================================================= */
+
+.mbs-mega__primary-links {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: var(--mbs-primary-link-gap);
+}
+
+.mbs-mega__link-primary {
+  display: block;
+  font-size: var(--mbs-primary-link-size);
+  font-weight: var(--mbs-primary-link-weight);
+  color: var(--mbs-primary-link-color);
+  text-decoration: none;
+  line-height: 1.1;
+  letter-spacing: -0.01em;
+  transition: color 200ms cubic-bezier(0.22, 0.68, 0, 1), opacity 200ms ease, transform 200ms ease;
+  -webkit-font-smoothing: antialiased;
+}
+
+.mbs-mega__link-primary:hover {
+  transform: translateX(3px);
+}
+
+.mbs-mega__link-primary:hover,
+.mbs-mega__link-primary:focus-visible {
+  color: var(--mbs-primary-link-color-hover);
+  outline: none;
+}
+
+/*
+ * Dim-others effect:
+ * When any primary link in a col is hovered, dim all siblings.
+ * Uses :has() where supported; JS fallback adds .has-hover to the list.
+ */
+.mbs-mega__primary-links:has(.mbs-mega__link-primary:hover) .mbs-mega__link-primary:not(:hover) {
+  opacity: var(--mbs-link-dim-opacity);
+}
+
+/* JS fallback: .has-hover class added to list by header.js */
+.mbs-mega__primary-links.has-hover .mbs-mega__link-primary:not(:hover) {
+  opacity: var(--mbs-link-dim-opacity);
+}
+
+
+/* =============================================================================
+   11. SECONDARY LINKS (small, Column 2)
+   ============================================================================= */
+
+.mbs-mega__secondary-links {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: var(--mbs-secondary-link-gap);
+}
+
+.mbs-mega__link-secondary {
+  display: block;
+  font-size: var(--mbs-secondary-link-size);
+  font-weight: var(--mbs-secondary-link-weight);
+  color: var(--mbs-secondary-link-color);
+  text-decoration: none;
+  line-height: 1.2;
+  transition: color 200ms cubic-bezier(0.22, 0.68, 0, 1), transform 200ms ease;
+  -webkit-font-smoothing: antialiased;
+}
+
+.mbs-mega__link-secondary:hover {
+  transform: translateX(2px);
+}
+
+.mbs-mega__link-secondary:hover,
+.mbs-mega__link-secondary:focus-visible {
+  color: var(--mbs-secondary-link-color-hover);
+  outline: none;
+}
+
+
+/* =============================================================================
+   12. SEPARATOR LINE (Platform mega — between Governance and Integrations)
+   ============================================================================= */
+
+.mbs-mega__separator {
+  border: none;
+  border-top: 1px solid var(--mbs-separator-color);
+  margin-block: 20px;
+  width: 100%;
+}
+
+
+/* =============================================================================
+   13. SPOTLIGHT PANEL (Column 3)
+   Hover-only interaction: background brightens, border lifts.
+   No click behaviour. No close button.
+   Note: animation transitions are defined in section 7 above.
+   ============================================================================= */
+
+.mbs-mega__spotlight {
+  border: 1px solid var(--mbs-spotlight-border);
+  border-radius: 8px;
+  background-color: var(--mbs-spotlight-bg);
+  padding: 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  cursor: default;
+  /* transition handled in mega animation block above */
+}
+
+/* — Hover highlight (background glow + border lift) — */
+.mbs-mega__spotlight:hover {
+  background-color: rgba(255, 255, 255, 0.09);
+  border-color: rgba(255, 255, 255, 0.20);
+}
+
+/* — SPOTLIGHT label — */
+.mbs-mega__spotlight-label {
+  display: block;
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--mbs-spotlight-label-color);
+  margin-bottom: 4px;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* — Spotlight title — */
+.mbs-mega__spotlight-title {
+  font-size: 14px;
+  font-weight: 500;
+  color: var(--mbs-spotlight-title-color);
+  line-height: 1.35;
+  margin: 0;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* — Spotlight description — */
+.mbs-mega__spotlight-desc {
+  font-size: 13px;
+  color: var(--mbs-spotlight-desc-color);
+  line-height: 1.5;
+  margin: 0;
+}
+
+/* — Spotlight image placeholder — */
+.mbs-mega__spotlight-image {
+  margin-block: 4px;
+}
+
+.mbs-mega__spotlight-img-placeholder {
+  width: 100%;
+  height: 80px;
+  background-color: var(--mbs-spotlight-img-bg);
+  border-radius: 4px;
+  background-image:
+    repeating-linear-gradient(
+      45deg,
+      rgba(255,255,255,0.03) 0px,
+      rgba(255,255,255,0.03) 2px,
+      transparent 2px,
+      transparent 10px
+    );
+}
+
+/* — Spotlight meta (Category • Author) — */
+.mbs-mega__spotlight-meta {
+  font-size: 11px;
+  color: var(--mbs-spotlight-meta-color);
+  line-height: 1;
+  margin: 0;
+  letter-spacing: 0.02em;
+}
+
+
+/* =============================================================================
+   14. DESCRIPTION COLUMN TEXT (Column 4)
+   ============================================================================= */
+
+.mbs-mega__desc-text {
+  font-size: var(--mbs-desc-size);
+  color: var(--mbs-desc-color);
+  line-height: 1.65;
+  margin: 0;
+  -webkit-font-smoothing: antialiased;
+}
+
+
+/* =============================================================================
+   15. PAGE OVERLAY
+   Sits between header/mega and all page content.
+   Fades in when any mega is open, darkening the page.
+   ============================================================================= */
+
+.mbs-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: var(--mbs-overlay-z);
+  background-color: var(--mbs-overlay-bg);
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  transition: opacity 340ms cubic-bezier(0.22, 0.68, 0.00, 1.0), visibility 0ms linear 340ms;
+}
+
+.mbs-overlay.is-active {
+  opacity: 1;
+  visibility: visible;
+  pointer-events: auto;
+  transition: opacity 340ms cubic-bezier(0.22, 0.68, 0.00, 1.0), visibility 0ms linear 0ms;
+}
+
+
+/* =============================================================================
+   16. MOBILE DRAWER
+   Full-height panel sliding in from right
+   ============================================================================= */
+
+.mbs-mobile-drawer {
+  position: fixed;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  width: min(360px, 100vw);
+  z-index: var(--mbs-drawer-z);
+  background-color: var(--mbs-drawer-bg);
+  border-left: 1px solid var(--mbs-drawer-border);
+  display: flex;
+  flex-direction: column;
+  overflow-y: auto;
+  transform: translateX(100%);
+  transition: transform 280ms cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.mbs-mobile-drawer.is-open {
+  transform: translateX(0);
+}
+
+/* — Drawer header — logo + close — */
+.mbs-mobile-drawer__header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 20px 24px;
+  border-bottom: 1px solid var(--mbs-drawer-border);
+  flex-shrink: 0;
+}
+
+.mbs-mobile-drawer__logo {
+  font-size: 16px;
+  font-weight: 600;
+  color: #ffffff;
+  text-decoration: none;
+  letter-spacing: -0.01em;
+}
+
+.mbs-mobile-drawer__close {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 36px;
+  height: 36px;
+  background: none;
+  border: none;
+  cursor: pointer;
+  font-size: 24px;
+  line-height: 1;
+  color: rgba(255, 255, 255, 0.55);
+  padding: 0;
+  transition: color 140ms ease;
+  font-family: inherit;
+}
+
+.mbs-mobile-drawer__close:hover {
+  color: #ffffff;
+}
+
+/* — Drawer nav — */
+.mbs-mobile-drawer__nav {
+  flex: 1;
+  padding: 8px 0;
+}
+
+.mbs-mobile-nav__list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+/* — Accordion trigger — */
+.mbs-mobile-nav__trigger {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+  background: none;
+  border: none;
+  cursor: pointer;
+  padding: 14px 24px;
+  font-size: 16px;
+  font-weight: 400;
+  color: rgba(255, 255, 255, 0.80);
+  font-family: inherit;
+  text-align: left;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+  transition: color 140ms ease, background-color 140ms ease;
+  -webkit-font-smoothing: antialiased;
+}
+
+.mbs-mobile-nav__trigger:hover {
+  color: #ffffff;
+  background-color: rgba(255, 255, 255, 0.04);
+}
+
+.mbs-mobile-nav__trigger[aria-expanded="true"] {
+  color: #ffffff;
+}
+
+/* — Mobile +/– indicator — */
+.mbs-mobile-nav__indicator {
+  font-size: 18px;
+  font-weight: 300;
+  color: rgba(255, 255, 255, 0.45);
+  line-height: 1;
+  min-width: 14px;
+  text-align: center;
+  transition: transform 200ms ease;
+}
+
+.mbs-mobile-nav__trigger[aria-expanded="true"] .mbs-mobile-nav__indicator {
+  /* JS swaps + to − */
+}
+
+/* — Accordion panel — */
+.mbs-mobile-nav__panel {
+  overflow: hidden;
+  max-height: 0;
+  transition: max-height 260ms cubic-bezier(0.4, 0, 0.2, 1);
+  background-color: rgba(255, 255, 255, 0.03);
+}
+
+.mbs-mobile-nav__panel.is-open {
+  max-height: 480px; /* JS overrides with scrollHeight */
+}
+
+/* — Sub-links — */
+.mbs-mobile-nav__sub {
+  list-style: none;
+  margin: 0;
+  padding: 8px 0;
+}
+
+.mbs-mobile-nav__sub li a {
+  display: block;
+  padding: 10px 24px 10px 36px;
+  font-size: 14px;
+  color: rgba(255, 255, 255, 0.58);
+  text-decoration: none;
+  transition: color 120ms ease;
+  -webkit-font-smoothing: antialiased;
+}
+
+.mbs-mobile-nav__sub li a:hover {
+  color: rgba(255, 255, 255, 0.90);
+}
+
+/* — Plain nav link (Pricing) — */
+.mbs-mobile-nav__plain-link {
+  display: flex;
+  align-items: center;
+  width: 100%;
+  padding: 14px 24px;
+  font-size: 16px;
+  font-weight: 400;
+  color: rgba(255, 255, 255, 0.80);
+  text-decoration: none;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+  transition: color 140ms ease, background-color 140ms ease;
+  -webkit-font-smoothing: antialiased;
+}
+
+.mbs-mobile-nav__plain-link:hover {
+  color: #ffffff;
+  background-color: rgba(255, 255, 255, 0.04);
+}
+
+/* — Drawer CTA buttons — */
+.mbs-mobile-drawer__actions {
+  padding: 24px;
+  border-top: 1px solid var(--mbs-drawer-border);
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  flex-shrink: 0;
+}
+
+.mbs-mobile-btn-login {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 44px;
+  border: 1px solid rgba(255, 255, 255, 0.30);
+  border-radius: 4px;
+  background: transparent;
+  color: rgba(255, 255, 255, 0.80);
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  text-decoration: none;
+  transition: border-color 160ms ease, color 160ms ease;
+}
+
+.mbs-mobile-btn-login:hover {
+  border-color: rgba(255, 255, 255, 0.55);
+  color: #ffffff;
+}
+
+.mbs-mobile-btn-demo {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 44px;
+  border-radius: 4px;
+  background-color: #1A1714;
+  color: #ffffff;
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  text-decoration: none;
+  transition: background-color 160ms ease;
+}
+
+.mbs-mobile-btn-demo:hover {
+  background-color: #2A2520;
+}
+
+
+/* =============================================================================
+   17. RESPONSIVE — TABLET (1024px and below)
+   ============================================================================= */
+
+@media (max-width: 1023px) {
+
+  /* Hide desktop nav and CTAs */
+  .mbs-header__nav,
+  .mbs-header__actions {
+    display: none;
+  }
+
+  /* Show hamburger */
+  .mbs-hamburger {
+    display: flex;
+    margin-left: auto;
+  }
+
+  .mbs-header__logo {
+    margin-right: 0;
+  }
+
+  /* Stack mega grid to 2 cols on tablet */
+  .mbs-mega__grid {
+    grid-template-columns: 1fr 1fr;
+    gap: 24px;
+  }
+
+  .mbs-mega__col--spotlight,
+  .mbs-mega__col--desc {
+    display: none;
+  }
+
+  .mbs-mega__inner {
+    padding-block: 32px;
+  }
+
+}
+
+
+/* =============================================================================
+   18. RESPONSIVE — MOBILE (767px and below)
+   ============================================================================= */
+
+@media (max-width: 767px) {
+
+  .mbs-header__bar {
+    padding-inline: 20px;
+  }
+
+  /* Hide all mega panels on mobile — drawer handles nav */
+  .mbs-mega {
+    display: none;
+  }
+
+}
+
+
+/* =============================================================================
+   19. ACCESSIBILITY — REDUCED MOTION
+   ============================================================================= */
+
+@media (prefers-reduced-motion: reduce) {
+
+  .mbs-mega,
+  .mbs-mega__col,
+  .mbs-mega__link-primary,
+  .mbs-mega__link-secondary,
+  .mbs-mega__spotlight,
+  .mbs-overlay,
+  .mbs-mobile-drawer,
+  .mbs-header__bar,
+  .mbs-nav__trigger,
+  .mbs-nav__trigger::after,
+  .mbs-nav__link,
+  .mbs-btn-login,
+  .mbs-btn-demo,
+  .mbs-hamburger__line,
+  .mbs-mobile-nav__panel {
+    transition: none !important;
+    animation: none !important;
+  }
+
+  /* Ensure all mega content is visible instantly */
+  .mbs-mega__col,
+  .mbs-mega__primary-links > li,
+  .mbs-mega__secondary-links > li,
+  .mbs-mega__link-primary,
+  .mbs-mega__link-secondary,
+  .mbs-mega__spotlight {
+    opacity: 1 !important;
+    transform: none !important;
+    filter: none !important;
+  }
+
+  .mbs-mega__primary-links:has(.mbs-mega__link-primary:hover) .mbs-mega__link-primary:not(:hover),
+  .mbs-mega__primary-links.has-hover .mbs-mega__link-primary:not(:hover) {
+    opacity: 1;
+  }
+
+}
+
+
+/* =============================================================================
+   END header.css
+   ============================================================================= */

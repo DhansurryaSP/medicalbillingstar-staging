@@ -1,0 +1,627 @@
+/* =============================================================================
+   MedicalBillingStar — hero-cinematic.css
+   Cinematic full-viewport hero banner
+   Premium editorial design · Dark overlay · Serif typography
+   ============================================================================= */
+
+
+/* =============================================================================
+   1. TOKENS
+   ============================================================================= */
+
+:root {
+  /* — Hero geometry — */
+  --ch-hero-height:              100vh;
+  --ch-hero-min-height:          680px;
+
+  /* — Background overlay — */
+  --ch-overlay-color:            rgba(8, 8, 6, 0.62);
+  --ch-overlay-gradient:         linear-gradient(
+                                   180deg,
+                                   rgba(8, 8, 6, 0.45) 0%,
+                                   rgba(8, 8, 6, 0.30) 35%,
+                                   rgba(8, 8, 6, 0.50) 70%,
+                                   rgba(8, 8, 6, 0.72) 100%
+                                 );
+
+  /* — Headline — */
+  --ch-headline-font:            'Playfair Display', 'Georgia', 'Times New Roman', serif;
+  --ch-headline-size:            clamp(3.2rem, 7.5vw, 7.5rem);
+  --ch-headline-weight:          400;
+  --ch-headline-leading:         0.92;
+  --ch-headline-tracking:        -0.03em;
+  --ch-headline-color:           #ffffff;
+
+  /* — Subtitle — */
+  --ch-subtitle-size:            clamp(0.9rem, 1.2vw, 1.0625rem);
+  --ch-subtitle-color:           rgba(255, 255, 255, 0.55);
+
+  /* — Header nav block (top-right panel) — */
+  --ch-navblock-bg:              rgba(255, 255, 255, 0.07);
+  --ch-navblock-border:          rgba(255, 255, 255, 0.10);
+  --ch-navblock-blur:            blur(20px) saturate(140%);
+
+  /* — Contact button — */
+  --ch-contact-bg:               rgba(255, 255, 255, 0.92);
+  --ch-contact-color:            #0a0a0a;
+  --ch-contact-bg-hover:         #ffffff;
+
+  /* — Bottom controls — */
+  --ch-controls-bg:              rgba(12, 12, 10, 0.55);
+  --ch-controls-border:          rgba(255, 255, 255, 0.10);
+  --ch-controls-blur:            blur(16px) saturate(130%);
+
+  /* — Timing — */
+  --ch-ease-premium:             cubic-bezier(0.22, 0.68, 0.00, 1.0);
+  --ch-ease-smooth:              cubic-bezier(0.25, 0.1, 0.25, 1.0);
+}
+
+
+/* =============================================================================
+   2. HERO SHELL
+   Full-viewport · Overflow hidden · Stacking context
+   ============================================================================= */
+
+.ch-hero {
+  position: relative;
+  width: 100%;
+  height: var(--ch-hero-height);
+  min-height: var(--ch-hero-min-height);
+  overflow: hidden;
+  isolation: isolate;
+  background-color: #0a0a08;
+}
+
+
+/* =============================================================================
+   3. BACKGROUND MEDIA LAYER
+   Supports image or video · Covers full viewport · Subtle parallax
+   ============================================================================= */
+
+.ch-hero__media {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+}
+
+.ch-hero__media-img,
+.ch-hero__media-video {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 30%;
+  display: block;
+}
+
+/* Slight scale for parallax movement via JS */
+.ch-hero__media-img,
+.ch-hero__media-video {
+  transform: scale(1.08);
+  transform-origin: center center;
+  will-change: transform;
+  transition: transform 0.1s linear;
+}
+
+
+/* =============================================================================
+   4. OVERLAY LAYERS
+   Gradient + solid for cinematic depth
+   ============================================================================= */
+
+.ch-hero__overlay {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  background: var(--ch-overlay-color);
+  pointer-events: none;
+}
+
+.ch-hero__overlay-gradient {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  background: var(--ch-overlay-gradient);
+  pointer-events: none;
+}
+
+/* Subtle warm grain texture layer */
+.ch-hero__overlay-grain {
+  position: absolute;
+  inset: 0;
+  z-index: 3;
+  opacity: 0.035;
+  pointer-events: none;
+  background-image: url("/assets/images/herobg.png");
+  background-repeat: no-repeat;
+  background-size: 200px 200px;
+}
+
+/* Vignette — darker edges */
+.ch-hero__vignette {
+  position: absolute;
+  inset: 0;
+  z-index: 4;
+  /* background: radial-gradient(
+    ellipse 75% 65% at 50% 50%,
+    transparent 0%,
+    rgba(5, 5, 3, 0.35) 100%
+  ); */
+  pointer-events: none;
+}
+
+
+/* =============================================================================
+   5. CONTENT CONTAINER
+   Positions all hero content above overlays
+   ============================================================================= */
+
+.ch-hero__content {
+  position: relative;
+  z-index: 10;
+  width: 100%;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  max-width: 1600px;
+  margin-inline: auto;
+  padding: 0 clamp(1.5rem, 4vw, 3.5rem);
+}
+
+
+/* =============================================================================
+   6. HEADER ROW (top of hero)
+   Logo left · Nav block right · Sits inside hero, not fixed
+   ============================================================================= */
+
+/* Account for the fixed mbs-header sitting above */
+.ch-hero__header {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  padding-top: calc(var(--mbs-header-height, 68px) + clamp(0.75rem, 1.5vh, 1.25rem));
+  flex-shrink: 0;
+}
+
+/* Hide the hero-internal logo — the fixed mbs-header provides the logo */
+.ch-hero__logo {
+  display: none;
+}
+
+.ch-hero__logo-wordmark {
+  font-size: 1.125rem;
+  font-weight: 600;
+  color: #ffffff;
+  letter-spacing: -0.01em;
+  line-height: 1;
+  white-space: nowrap;
+  transition: opacity 200ms ease;
+}
+
+.ch-hero__logo:hover .ch-hero__logo-wordmark {
+  opacity: 0.8;
+}
+
+.ch-hero__logo-star {
+  color: #B8602A;
+  font-style: normal;
+}
+
+/* — Nav block (translucent panel, top-right) — */
+.ch-hero__nav-block {
+  display: flex;
+  align-items: center;
+  gap: 2px;
+  background: var(--ch-navblock-bg);
+  border: 1px solid var(--ch-navblock-border);
+  border-radius: 10px;
+  padding: 5px 5px 5px 6px;
+  -webkit-backdrop-filter: var(--ch-navblock-blur);
+  backdrop-filter: var(--ch-navblock-blur);
+}
+
+.ch-hero__nav-link {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 9px 18px;
+  font-size: 0.8125rem;
+  font-weight: 500;
+  color: rgba(255, 255, 255, 0.72);
+  text-decoration: none;
+  border-radius: 7px;
+  white-space: nowrap;
+  transition:
+    color 220ms var(--ch-ease-premium),
+    background-color 220ms var(--ch-ease-premium);
+  -webkit-font-smoothing: antialiased;
+}
+
+.ch-hero__nav-link:hover {
+  color: #ffffff;
+  background-color: rgba(255, 255, 255, 0.08);
+}
+
+/* Contact / CTA link — stronger, solid-ish bg */
+.ch-hero__nav-contact {
+  background-color: var(--ch-contact-bg);
+  color: var(--ch-contact-color);
+  font-weight: 600;
+  padding: 9px 22px;
+  border-radius: 7px;
+  margin-left: 2px;
+  transition:
+    background-color 220ms var(--ch-ease-premium),
+    transform 180ms var(--ch-ease-premium);
+}
+
+.ch-hero__nav-contact:hover {
+  background-color: var(--ch-contact-bg-hover);
+  color: var(--ch-contact-color);
+  transform: translateY(-1px);
+}
+
+
+/* =============================================================================
+   7. HEADLINE AREA (center-left of hero)
+   Large editorial serif typography
+   ============================================================================= */
+
+.ch-hero__main {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding-bottom: 4rem;
+  max-width: 900px;
+}
+
+.ch-hero__headline {
+  font-family: var(--ch-headline-font);
+  font-size: var(--ch-headline-size);
+  font-weight: var(--ch-headline-weight);
+  line-height: var(--ch-headline-leading);
+  letter-spacing: var(--ch-headline-tracking);
+  color: var(--ch-headline-color);
+  margin: 0;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* Italic accent word */
+.ch-hero__headline em {
+  font-style: italic;
+  font-weight: 400;
+}
+
+/* Subtitle beneath headline */
+.ch-hero__subtitle {
+  margin-top: clamp(1rem, 2vh, 1.75rem);
+  font-size: var(--ch-subtitle-size);
+  font-weight: 400;
+  color: var(--ch-subtitle-color);
+  line-height: 1.6;
+  max-width: 440px;
+  letter-spacing: 0.01em;
+  -webkit-font-smoothing: antialiased;
+}
+
+
+/* =============================================================================
+   8. BOTTOM CONTROL BAR
+   CTA button + square icon button · Bottom-left
+   ============================================================================= */
+
+.ch-hero__controls {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding-bottom: clamp(2rem, 4vh, 3.5rem);
+  flex-shrink: 0;
+}
+
+/* Primary text CTA button */
+.ch-hero__ctrl-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding: 12px 26px;
+  background: var(--ch-controls-bg);
+  border: 1px solid var(--ch-controls-border);
+  border-radius: 8px;
+  color: rgba(255, 255, 255, 0.88);
+  font-size: 0.8125rem;
+  font-weight: 500;
+  letter-spacing: 0.02em;
+  text-decoration: none;
+  white-space: nowrap;
+  cursor: pointer;
+  -webkit-backdrop-filter: var(--ch-controls-blur);
+  backdrop-filter: var(--ch-controls-blur);
+  transition:
+    background-color 240ms var(--ch-ease-premium),
+    border-color 240ms var(--ch-ease-premium),
+    color 240ms var(--ch-ease-premium),
+    transform 180ms var(--ch-ease-premium);
+  -webkit-font-smoothing: antialiased;
+}
+
+.ch-hero__ctrl-btn:hover {
+  background: rgba(18, 18, 16, 0.72);
+  border-color: rgba(255, 255, 255, 0.18);
+  color: #ffffff;
+  transform: translateY(-1px);
+}
+
+/* Arrow / icon inside button */
+.ch-hero__ctrl-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 18px;
+  height: 18px;
+  font-size: 0.875rem;
+  line-height: 1;
+  opacity: 0.6;
+  transition: opacity 200ms ease, transform 200ms ease;
+}
+
+.ch-hero__ctrl-btn:hover .ch-hero__ctrl-icon {
+  opacity: 1;
+  transform: translateX(2px);
+}
+
+/* Small square control button (e.g., play/pause, sound toggle) */
+.ch-hero__ctrl-square {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  height: 44px;
+  background: var(--ch-controls-bg);
+  border: 1px solid var(--ch-controls-border);
+  border-radius: 8px;
+  color: rgba(255, 255, 255, 0.70);
+  font-size: 1rem;
+  cursor: pointer;
+  flex-shrink: 0;
+  -webkit-backdrop-filter: var(--ch-controls-blur);
+  backdrop-filter: var(--ch-controls-blur);
+  transition:
+    background-color 240ms var(--ch-ease-premium),
+    border-color 240ms var(--ch-ease-premium),
+    color 240ms var(--ch-ease-premium);
+}
+
+.ch-hero__ctrl-square:hover {
+  background: rgba(18, 18, 16, 0.72);
+  border-color: rgba(255, 255, 255, 0.18);
+  color: rgba(255, 255, 255, 0.95);
+}
+
+/* Scroll indicator — bottom center (optional) */
+.ch-hero__scroll-hint {
+  position: absolute;
+  bottom: clamp(1.5rem, 3vh, 2.5rem);
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 10;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  opacity: 0.35;
+  transition: opacity 300ms ease;
+}
+
+.ch-hero__scroll-hint:hover {
+  opacity: 0.6;
+}
+
+.ch-hero__scroll-line {
+  width: 1px;
+  height: 40px;
+  background: linear-gradient(180deg, rgba(255,255,255,0.5) 0%, transparent 100%);
+}
+
+.ch-hero__scroll-label {
+  font-size: 0.625rem;
+  font-weight: 500;
+  color: rgba(255, 255, 255, 0.45);
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+}
+
+
+/* =============================================================================
+   9. ENTRANCE ANIMATIONS
+   Elements fade/slide in on page load
+   ============================================================================= */
+
+.ch-hero__headline,
+.ch-hero__subtitle,
+.ch-hero__controls,
+.ch-hero__nav-block,
+.ch-hero__scroll-hint {
+  opacity: 0;
+  transform: translateY(20px);
+  transition:
+    opacity 800ms var(--ch-ease-premium),
+    transform 800ms var(--ch-ease-premium);
+}
+
+/* .is-revealed class added by JS after DOM ready */
+
+.ch-hero.is-revealed .ch-hero__headline {
+  opacity: 1;
+  transform: translateY(0);
+  transition-delay: 200ms;
+}
+
+.ch-hero.is-revealed .ch-hero__subtitle {
+  opacity: 1;
+  transform: translateY(0);
+  transition-delay: 400ms;
+}
+
+.ch-hero.is-revealed .ch-hero__nav-block {
+  opacity: 1;
+  transform: translateY(0);
+  transition-delay: 350ms;
+}
+
+.ch-hero.is-revealed .ch-hero__controls {
+  opacity: 1;
+  transform: translateY(0);
+  transition-delay: 550ms;
+}
+
+.ch-hero.is-revealed .ch-hero__scroll-hint {
+  opacity: 0.35;
+  transform: translateY(0);
+  transition-delay: 700ms;
+}
+
+
+/* =============================================================================
+   10. RESPONSIVE — TABLET (≤ 1024px)
+   ============================================================================= */
+
+@media (max-width: 1024px) {
+
+  :root {
+    --ch-headline-size: clamp(2.8rem, 8vw, 5rem);
+  }
+
+  .ch-hero__main {
+    max-width: 680px;
+    padding-bottom: 3rem;
+  }
+
+  .ch-hero__nav-link {
+    padding: 8px 14px;
+    font-size: 0.78rem;
+  }
+
+  .ch-hero__nav-contact {
+    padding: 8px 18px;
+  }
+
+  .ch-hero__subtitle {
+    max-width: 380px;
+  }
+}
+
+
+/* =============================================================================
+   11. RESPONSIVE — MOBILE (≤ 768px)
+   ============================================================================= */
+
+@media (max-width: 768px) {
+
+  :root {
+    --ch-hero-min-height: 600px;
+    --ch-headline-size: clamp(2.4rem, 10vw, 3.5rem);
+  }
+
+  .ch-hero__header {
+    padding-top: 1.25rem;
+  }
+
+  /* Collapse nav block to icon-only or hide links */
+  .ch-hero__nav-block {
+    gap: 2px;
+    padding: 4px;
+  }
+
+  .ch-hero__nav-link:not(.ch-hero__nav-contact) {
+    display: none;
+  }
+
+  .ch-hero__nav-contact {
+    font-size: 0.75rem;
+    padding: 8px 16px;
+  }
+
+  .ch-hero__main {
+    max-width: 100%;
+    padding-bottom: 2rem;
+  }
+
+  .ch-hero__headline {
+    max-width: 100%;
+  }
+
+  .ch-hero__subtitle {
+    max-width: 320px;
+    font-size: 0.875rem;
+  }
+
+  .ch-hero__controls {
+    padding-bottom: 1.75rem;
+  }
+
+  .ch-hero__ctrl-btn {
+    padding: 10px 20px;
+    font-size: 0.78rem;
+  }
+
+  .ch-hero__ctrl-square {
+    width: 40px;
+    height: 40px;
+  }
+
+  .ch-hero__scroll-hint {
+    display: none;
+  }
+}
+
+
+/* =============================================================================
+   12. RESPONSIVE — SMALL MOBILE (≤ 480px)
+   ============================================================================= */
+
+@media (max-width: 480px) {
+
+  :root {
+    --ch-headline-size: clamp(2rem, 11vw, 2.8rem);
+  }
+
+  .ch-hero__content {
+    padding: 0 clamp(1rem, 4vw, 1.5rem);
+  }
+
+  .ch-hero__subtitle {
+    max-width: 280px;
+    font-size: 0.8125rem;
+  }
+}
+
+
+/* =============================================================================
+   13. REDUCED MOTION
+   ============================================================================= */
+
+@media (prefers-reduced-motion: reduce) {
+
+  .ch-hero__media-img,
+  .ch-hero__media-video {
+    transform: none !important;
+    transition: none !important;
+  }
+
+  .ch-hero__headline,
+  .ch-hero__subtitle,
+  .ch-hero__controls,
+  .ch-hero__nav-block,
+  .ch-hero__scroll-hint,
+  .ch-hero__logo {
+    opacity: 1 !important;
+    transform: none !important;
+    transition: none !important;
+  }
+}
+
+
+/* =============================================================================
+   END hero-cinematic.css
+   ============================================================================= */

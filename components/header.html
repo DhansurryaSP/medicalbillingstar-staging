@@ -1,0 +1,462 @@
+<!-- ============================================================
+     MedicalBillingStar — HEADER COMPONENT
+     Architecture: Planhat-exact replication
+     Transparent over hero · Dark glass on scroll
+     Mega menus: 4-column grid · Full-width · Dark overlay
+     ============================================================ -->
+
+<header class="mbs-header" id="mbs-header" role="banner">
+  <div class="mbs-header__bar">
+
+    <!-- ── LOGO ──────────────────────────────────────────────── -->
+    <a href="/index.html" class="mbs-header__logo" aria-label="MedicalBillingStar — Home">
+      <span class="mbs-header__logo-wordmark">
+        Medical Billing<span class="mbs-logo-star">&#9733;</span>
+      </span>
+    </a>
+
+    <!-- ── PRIMARY NAV ───────────────────────────────────────── -->
+    <nav class="mbs-header__nav" aria-label="Primary navigation">
+      <ul class="mbs-nav__list" role="list">
+
+        <!-- Services -->
+        <li class="mbs-nav__item mbs-nav__item--has-mega" data-mega="services">
+          <button
+            class="mbs-nav__trigger"
+            aria-expanded="false"
+            aria-haspopup="true"
+            aria-controls="mega-services"
+            type="button"
+          >Services <span class="mbs-nav__indicator" aria-hidden="true">+</span></button>
+        </li>
+
+        <!-- Platform -->
+        <li class="mbs-nav__item mbs-nav__item--has-mega" data-mega="platform">
+          <button
+            class="mbs-nav__trigger"
+            aria-expanded="false"
+            aria-haspopup="true"
+            aria-controls="mega-platform"
+            type="button"
+          >Platform <span class="mbs-nav__indicator" aria-hidden="true">+</span></button>
+        </li>
+
+        <!-- Who We Serve -->
+        <li class="mbs-nav__item mbs-nav__item--has-mega" data-mega="who-we-serve">
+          <button
+            class="mbs-nav__trigger"
+            aria-expanded="false"
+            aria-haspopup="true"
+            aria-controls="mega-who-we-serve"
+            type="button"
+          >Who We Serve <span class="mbs-nav__indicator" aria-hidden="true">+</span></button>
+        </li>
+
+        <!-- Explore -->
+        <li class="mbs-nav__item mbs-nav__item--has-mega" data-mega="explore">
+          <button
+            class="mbs-nav__trigger"
+            aria-expanded="false"
+            aria-haspopup="true"
+            aria-controls="mega-explore"
+            type="button"
+          >Explore <span class="mbs-nav__indicator" aria-hidden="true">+</span></button>
+        </li>
+
+        <!-- Pricing — plain link, no mega -->
+        <li class="mbs-nav__item">
+          <a href="/pages/pricing.html" class="mbs-nav__link">Pricing</a>
+        </li>
+
+      </ul>
+    </nav>
+
+    <!-- ── CTA BUTTONS ───────────────────────────────────────── -->
+    <div class="mbs-header__actions">
+      <a href="/pages/login.html" class="mbs-btn-login">LOG IN</a>
+      <a href="/pages/contact.html" class="mbs-btn-demo">REQUEST A DEMO &#8250;</a>
+    </div>
+
+    <!-- ── MOBILE HAMBURGER ──────────────────────────────────── -->
+    <button
+      class="mbs-hamburger"
+      id="mbs-hamburger"
+      aria-label="Open navigation menu"
+      aria-expanded="false"
+      aria-controls="mbs-mobile-drawer"
+      type="button"
+    >
+      <span class="mbs-hamburger__line"></span>
+      <span class="mbs-hamburger__line"></span>
+      <span class="mbs-hamburger__line"></span>
+    </button>
+
+  </div><!-- /.mbs-header__bar -->
+
+
+  <!-- ════════════════════════════════════════════════════════════
+       MEGA MENUS
+       Each: position fixed · top 68px · left 0 · right 0
+       Dark semi-transparent background · 4-column grid
+       ════════════════════════════════════════════════════════════ -->
+
+  <!-- ── MEGA: SERVICES ────────────────────────────────────────── -->
+  <div
+    class="mbs-mega"
+    id="mega-services"
+    role="region"
+    aria-label="Services menu"
+    aria-hidden="true"
+  >
+    <div class="mbs-mega__inner">
+      <div class="mbs-mega__grid">
+
+        <!-- COL 1 — Primary large links -->
+        <div class="mbs-mega__col mbs-mega__col--primary">
+          <p class="mbs-mega__group-label">Revenue Cycle <span class="mbs-mega__arrow">&#8600;</span></p>
+          <ul class="mbs-mega__primary-links" role="list">
+            <li><a href="/pages/services/medical-billing.html" class="mbs-mega__link-primary">Medical Billing</a></li>
+            <li><a href="/pages/services/coding-auditing.html" class="mbs-mega__link-primary">Coding &amp; Auditing</a></li>
+            <li><a href="/pages/services/denial-management.html" class="mbs-mega__link-primary">Denial Management</a></li>
+          </ul>
+          <p class="mbs-mega__group-label mbs-mega__group-label--spaced">Specialty <span class="mbs-mega__arrow">&#8600;</span></p>
+          <ul class="mbs-mega__primary-links" role="list">
+            <li><a href="/pages/services/prior-auth.html" class="mbs-mega__link-primary">Prior Authorization</a></li>
+            <li><a href="/pages/services/credentialing.html" class="mbs-mega__link-primary">Credentialing</a></li>
+            <li><a href="/pages/services/ar-recovery.html" class="mbs-mega__link-primary">AR Recovery</a></li>
+          </ul>
+        </div>
+
+        <!-- COL 2 — Secondary smaller links -->
+        <div class="mbs-mega__col mbs-mega__col--secondary">
+          <p class="mbs-mega__group-label">Process <span class="mbs-mega__arrow">&#8600;</span></p>
+          <ul class="mbs-mega__secondary-links" role="list">
+            <li><a href="/pages/services/claim-submission.html" class="mbs-mega__link-secondary">Claim Submission</a></li>
+            <li><a href="/pages/services/payment-posting.html" class="mbs-mega__link-secondary">Payment Posting</a></li>
+            <li><a href="/pages/services/patient-statements.html" class="mbs-mega__link-secondary">Patient Statements</a></li>
+            <li><a href="/pages/services/eligibility.html" class="mbs-mega__link-secondary">Eligibility Verification</a></li>
+            <li><a href="/pages/services/eob-processing.html" class="mbs-mega__link-secondary">EOB Processing</a></li>
+            <li><a href="/pages/services/collections.html" class="mbs-mega__link-secondary">Collections</a></li>
+          </ul>
+        </div>
+
+        <!-- COL 3 — Spotlight panel -->
+        <div class="mbs-mega__col mbs-mega__col--spotlight">
+          <div class="mbs-mega__spotlight" id="spotlight-services">
+            <span class="mbs-mega__spotlight-label">SPOTLIGHT</span>
+            <h3 class="mbs-mega__spotlight-title">How AI Is Transforming Medical Billing in 2025</h3>
+            <p class="mbs-mega__spotlight-desc">Automation is reducing denial rates by 40% and cutting payment cycles in half for practices that adopt intelligent RCM.</p>
+            <div class="mbs-mega__spotlight-image" aria-hidden="true">
+              <div class="mbs-mega__spotlight-img-placeholder"></div>
+            </div>
+            <p class="mbs-mega__spotlight-meta">Article &bull; Dr. Sarah Chen</p>
+          </div>
+        </div>
+
+        <!-- COL 4 — Description text -->
+        <div class="mbs-mega__col mbs-mega__col--desc">
+          <p class="mbs-mega__desc-text">Comprehensive revenue cycle management services designed to maximize reimbursement, reduce administrative burden, and keep your practice financially healthy.</p>
+        </div>
+
+      </div><!-- /.mbs-mega__grid -->
+    </div><!-- /.mbs-mega__inner -->
+  </div><!-- /#mega-services -->
+
+
+  <!-- ── MEGA: PLATFORM ─────────────────────────────────────────── -->
+  <div
+    class="mbs-mega"
+    id="mega-platform"
+    role="region"
+    aria-label="Platform menu"
+    aria-hidden="true"
+  >
+    <div class="mbs-mega__inner">
+      <div class="mbs-mega__grid">
+
+        <!-- COL 1 — Primary large links with separator -->
+        <div class="mbs-mega__col mbs-mega__col--primary">
+          <p class="mbs-mega__group-label">Capabilities <span class="mbs-mega__arrow">&#8600;</span></p>
+          <ul class="mbs-mega__primary-links" role="list">
+            <li><a href="/pages/platform/analytics.html" class="mbs-mega__link-primary">Analytics</a></li>
+            <li><a href="/pages/platform/automation.html" class="mbs-mega__link-primary">Automation</a></li>
+            <li><a href="/pages/platform/compliance.html" class="mbs-mega__link-primary">Compliance</a></li>
+            <li><a href="/pages/platform/reporting.html" class="mbs-mega__link-primary">Reporting</a></li>
+          </ul>
+          <hr class="mbs-mega__separator" aria-hidden="true">
+          <ul class="mbs-mega__primary-links" role="list">
+            <li><a href="/pages/platform/integrations.html" class="mbs-mega__link-primary">Integrations</a></li>
+            <li><a href="/pages/platform/security.html" class="mbs-mega__link-primary">Security</a></li>
+          </ul>
+        </div>
+
+        <!-- COL 2 — Secondary smaller links -->
+        <div class="mbs-mega__col mbs-mega__col--secondary">
+          <p class="mbs-mega__group-label">Features <span class="mbs-mega__arrow">&#8600;</span></p>
+          <ul class="mbs-mega__secondary-links" role="list">
+            <li><a href="/pages/platform/ai-engine.html" class="mbs-mega__link-secondary">AI Billing Engine</a></li>
+            <li><a href="/pages/platform/dashboard.html" class="mbs-mega__link-secondary">Real-Time Dashboard</a></li>
+            <li><a href="/pages/platform/denial-predictor.html" class="mbs-mega__link-secondary">Denial Predictor</a></li>
+            <li><a href="/pages/platform/ehr-integration.html" class="mbs-mega__link-secondary">EHR Integration</a></li>
+            <li><a href="/pages/platform/claim-scrubbing.html" class="mbs-mega__link-secondary">Claim Scrubbing</a></li>
+            <li><a href="/pages/platform/reporting-suite.html" class="mbs-mega__link-secondary">Reporting Suite</a></li>
+          </ul>
+        </div>
+
+        <!-- COL 3 — Spotlight panel -->
+        <div class="mbs-mega__col mbs-mega__col--spotlight">
+          <div class="mbs-mega__spotlight" id="spotlight-platform">
+            <span class="mbs-mega__spotlight-label">SPOTLIGHT</span>
+            <h3 class="mbs-mega__spotlight-title">Introducing AI-Powered Denial Prevention</h3>
+            <p class="mbs-mega__spotlight-desc">Our new engine catches 94% of potential denials before submission, saving practices thousands in rework costs.</p>
+            <div class="mbs-mega__spotlight-image" aria-hidden="true">
+              <div class="mbs-mega__spotlight-img-placeholder"></div>
+            </div>
+            <p class="mbs-mega__spotlight-meta">Feature &bull; MBS Engineering</p>
+          </div>
+        </div>
+
+        <!-- COL 4 — Description text -->
+        <div class="mbs-mega__col mbs-mega__col--desc">
+          <p class="mbs-mega__desc-text">A unified billing platform built for modern healthcare organizations. HIPAA-compliant, cloud-native, and deeply integrated with leading EHR and practice management systems.</p>
+        </div>
+
+      </div><!-- /.mbs-mega__grid -->
+    </div><!-- /.mbs-mega__inner -->
+  </div><!-- /#mega-platform -->
+
+
+  <!-- ── MEGA: WHO WE SERVE ─────────────────────────────────────── -->
+  <div
+    class="mbs-mega"
+    id="mega-who-we-serve"
+    role="region"
+    aria-label="Who We Serve menu"
+    aria-hidden="true"
+  >
+    <div class="mbs-mega__inner">
+      <div class="mbs-mega__grid">
+
+        <!-- COL 1 — Primary large links -->
+        <div class="mbs-mega__col mbs-mega__col--primary">
+          <p class="mbs-mega__group-label">MBS For <span class="mbs-mega__arrow">&#8600;</span></p>
+          <ul class="mbs-mega__primary-links" role="list">
+            <li><a href="/pages/for/hospital-systems.html" class="mbs-mega__link-primary">Hospital Systems</a></li>
+            <li><a href="/pages/for/physician-groups.html" class="mbs-mega__link-primary">Physician Groups</a></li>
+            <li><a href="/pages/for/specialty-clinics.html" class="mbs-mega__link-primary">Specialty Clinics</a></li>
+            <li><a href="/pages/for/solo-practices.html" class="mbs-mega__link-primary">Solo Practices</a></li>
+          </ul>
+        </div>
+
+        <!-- COL 2 — Secondary smaller links -->
+        <div class="mbs-mega__col mbs-mega__col--secondary">
+          <p class="mbs-mega__group-label">Impact <span class="mbs-mega__arrow">&#8600;</span></p>
+          <ul class="mbs-mega__secondary-links" role="list">
+            <li><a href="/pages/impact/case-studies.html" class="mbs-mega__link-secondary">Case Studies</a></li>
+            <li><a href="/pages/impact/results.html" class="mbs-mega__link-secondary">Client Results</a></li>
+            <li><a href="/pages/impact/testimonials.html" class="mbs-mega__link-secondary">Testimonials</a></li>
+            <li><a href="/pages/impact/roi-calculator.html" class="mbs-mega__link-secondary">ROI Calculator</a></li>
+          </ul>
+          <p class="mbs-mega__group-label mbs-mega__group-label--spaced">Specialties <span class="mbs-mega__arrow">&#8600;</span></p>
+          <ul class="mbs-mega__secondary-links" role="list">
+            <li><a href="/pages/specialties/cardiology.html" class="mbs-mega__link-secondary">Cardiology</a></li>
+            <li><a href="/pages/specialties/orthopedics.html" class="mbs-mega__link-secondary">Orthopedics</a></li>
+            <li><a href="/pages/specialties/mental-health.html" class="mbs-mega__link-secondary">Mental Health</a></li>
+            <li><a href="/pages/specialties/pediatrics.html" class="mbs-mega__link-secondary">Pediatrics</a></li>
+          </ul>
+        </div>
+
+        <!-- COL 3 — Spotlight panel -->
+        <div class="mbs-mega__col mbs-mega__col--spotlight">
+          <div class="mbs-mega__spotlight" id="spotlight-who-we-serve">
+            <span class="mbs-mega__spotlight-label">SPOTLIGHT</span>
+            <h3 class="mbs-mega__spotlight-title">How Regional Health Cut Denials by 52%</h3>
+            <p class="mbs-mega__spotlight-desc">A 14-hospital system reduced claim denials by over half and recovered $2.4M in previously lost revenue within 90 days.</p>
+            <div class="mbs-mega__spotlight-image" aria-hidden="true">
+              <div class="mbs-mega__spotlight-img-placeholder"></div>
+            </div>
+            <p class="mbs-mega__spotlight-meta">Case Study &bull; Operations Team</p>
+          </div>
+        </div>
+
+        <!-- COL 4 — Description text -->
+        <div class="mbs-mega__col mbs-mega__col--desc">
+          <p class="mbs-mega__desc-text">From solo practitioners to large hospital networks — we build billing solutions that fit your practice size, specialty, and growth stage.</p>
+        </div>
+
+      </div><!-- /.mbs-mega__grid -->
+    </div><!-- /.mbs-mega__inner -->
+  </div><!-- /#mega-who-we-serve -->
+
+
+  <!-- ── MEGA: EXPLORE ──────────────────────────────────────────── -->
+  <div
+    class="mbs-mega"
+    id="mega-explore"
+    role="region"
+    aria-label="Explore menu"
+    aria-hidden="true"
+  >
+    <div class="mbs-mega__inner">
+      <div class="mbs-mega__grid">
+
+        <!-- COL 1 — Primary large links -->
+        <div class="mbs-mega__col mbs-mega__col--primary">
+          <p class="mbs-mega__group-label">Discover <span class="mbs-mega__arrow">&#8600;</span></p>
+          <ul class="mbs-mega__primary-links" role="list">
+            <li><a href="/pages/blog/index.html" class="mbs-mega__link-primary">Blog</a></li>
+            <li><a href="/pages/webinars.html" class="mbs-mega__link-primary">Webinars</a></li>
+            <li><a href="/pages/events.html" class="mbs-mega__link-primary">Events</a></li>
+            <li><a href="/pages/coding-guide.html" class="mbs-mega__link-primary">Coding Guide</a></li>
+          </ul>
+        </div>
+
+        <!-- COL 2 — Secondary smaller links -->
+        <div class="mbs-mega__col mbs-mega__col--secondary">
+          <p class="mbs-mega__group-label">Learn <span class="mbs-mega__arrow">&#8600;</span></p>
+          <ul class="mbs-mega__secondary-links" role="list">
+            <li><a href="/pages/about.html" class="mbs-mega__link-secondary">About Us</a></li>
+            <li><a href="/pages/press.html" class="mbs-mega__link-secondary">Press</a></li>
+            <li><a href="/pages/partners.html" class="mbs-mega__link-secondary">Partners</a></li>
+            <li><a href="/pages/careers.html" class="mbs-mega__link-secondary">Careers</a></li>
+            <li><a href="/pages/changelog.html" class="mbs-mega__link-secondary">Changelog</a></li>
+            <li><a href="/pages/contact.html" class="mbs-mega__link-secondary">Contact</a></li>
+          </ul>
+        </div>
+
+        <!-- COL 3 — Spotlight panel -->
+        <div class="mbs-mega__col mbs-mega__col--spotlight">
+          <div class="mbs-mega__spotlight" id="spotlight-explore">
+            <span class="mbs-mega__spotlight-label">SPOTLIGHT</span>
+            <h3 class="mbs-mega__spotlight-title">2025 State of Medical Billing Report</h3>
+            <p class="mbs-mega__spotlight-desc">Our annual benchmark report covering denial trends, payer performance, coding accuracy, and revenue optimization across 600+ practices.</p>
+            <div class="mbs-mega__spotlight-image" aria-hidden="true">
+              <div class="mbs-mega__spotlight-img-placeholder"></div>
+            </div>
+            <p class="mbs-mega__spotlight-meta">Report &bull; Research Team</p>
+          </div>
+        </div>
+
+        <!-- COL 4 — Description text -->
+        <div class="mbs-mega__col mbs-mega__col--desc">
+          <p class="mbs-mega__desc-text">Resources, insights, and expert guides to help you optimize your practice's revenue cycle performance and stay ahead of industry changes.</p>
+        </div>
+
+      </div><!-- /.mbs-mega__grid -->
+    </div><!-- /.mbs-mega__inner -->
+  </div><!-- /#mega-explore -->
+
+
+</header><!-- /.mbs-header -->
+
+
+<!-- ════════════════════════════════════════════════════════════════
+     PAGE OVERLAY
+     Sits behind the mega menu panel but over all page content.
+     Darkens the page when any mega menu is open.
+     ════════════════════════════════════════════════════════════════ -->
+<div class="mbs-overlay" id="mbs-overlay" aria-hidden="true"></div>
+
+
+<!-- ════════════════════════════════════════════════════════════════
+     MOBILE DRAWER
+     Full-height slide-in from right · Accordion nav
+     ════════════════════════════════════════════════════════════════ -->
+<div
+  class="mbs-mobile-drawer"
+  id="mbs-mobile-drawer"
+  role="dialog"
+  aria-label="Mobile navigation"
+  aria-modal="true"
+  aria-hidden="true"
+>
+  <div class="mbs-mobile-drawer__header">
+    <a href="/index.html" class="mbs-mobile-drawer__logo" aria-label="Home">
+      Medical Billing<span class="mbs-logo-star">&#9733;</span>
+    </a>
+    <button
+      class="mbs-mobile-drawer__close"
+      id="mbs-drawer-close"
+      aria-label="Close navigation menu"
+      type="button"
+    >&times;</button>
+  </div>
+
+  <nav class="mbs-mobile-drawer__nav" aria-label="Mobile navigation">
+    <ul class="mbs-mobile-nav__list" role="list">
+
+      <li class="mbs-mobile-nav__item mbs-mobile-nav__item--accordion">
+        <button class="mbs-mobile-nav__trigger" aria-expanded="false" type="button">
+          Services <span class="mbs-mobile-nav__indicator" aria-hidden="true">+</span>
+        </button>
+        <div class="mbs-mobile-nav__panel" aria-hidden="true">
+          <ul class="mbs-mobile-nav__sub" role="list">
+            <li><a href="/pages/services/medical-billing.html">Medical Billing</a></li>
+            <li><a href="/pages/services/coding-auditing.html">Coding &amp; Auditing</a></li>
+            <li><a href="/pages/services/denial-management.html">Denial Management</a></li>
+            <li><a href="/pages/services/prior-auth.html">Prior Authorization</a></li>
+            <li><a href="/pages/services/credentialing.html">Credentialing</a></li>
+            <li><a href="/pages/services/ar-recovery.html">AR Recovery</a></li>
+          </ul>
+        </div>
+      </li>
+
+      <li class="mbs-mobile-nav__item mbs-mobile-nav__item--accordion">
+        <button class="mbs-mobile-nav__trigger" aria-expanded="false" type="button">
+          Platform <span class="mbs-mobile-nav__indicator" aria-hidden="true">+</span>
+        </button>
+        <div class="mbs-mobile-nav__panel" aria-hidden="true">
+          <ul class="mbs-mobile-nav__sub" role="list">
+            <li><a href="/pages/platform/analytics.html">Analytics</a></li>
+            <li><a href="/pages/platform/automation.html">Automation</a></li>
+            <li><a href="/pages/platform/compliance.html">Compliance</a></li>
+            <li><a href="/pages/platform/integrations.html">Integrations</a></li>
+            <li><a href="/pages/platform/ai-engine.html">AI Billing Engine</a></li>
+            <li><a href="/pages/platform/denial-predictor.html">Denial Predictor</a></li>
+          </ul>
+        </div>
+      </li>
+
+      <li class="mbs-mobile-nav__item mbs-mobile-nav__item--accordion">
+        <button class="mbs-mobile-nav__trigger" aria-expanded="false" type="button">
+          Who We Serve <span class="mbs-mobile-nav__indicator" aria-hidden="true">+</span>
+        </button>
+        <div class="mbs-mobile-nav__panel" aria-hidden="true">
+          <ul class="mbs-mobile-nav__sub" role="list">
+            <li><a href="/pages/for/hospital-systems.html">Hospital Systems</a></li>
+            <li><a href="/pages/for/physician-groups.html">Physician Groups</a></li>
+            <li><a href="/pages/for/specialty-clinics.html">Specialty Clinics</a></li>
+            <li><a href="/pages/for/solo-practices.html">Solo Practices</a></li>
+          </ul>
+        </div>
+      </li>
+
+      <li class="mbs-mobile-nav__item mbs-mobile-nav__item--accordion">
+        <button class="mbs-mobile-nav__trigger" aria-expanded="false" type="button">
+          Explore <span class="mbs-mobile-nav__indicator" aria-hidden="true">+</span>
+        </button>
+        <div class="mbs-mobile-nav__panel" aria-hidden="true">
+          <ul class="mbs-mobile-nav__sub" role="list">
+            <li><a href="/pages/blog/index.html">Blog</a></li>
+            <li><a href="/pages/webinars.html">Webinars</a></li>
+            <li><a href="/pages/events.html">Events</a></li>
+            <li><a href="/pages/about.html">About Us</a></li>
+            <li><a href="/pages/careers.html">Careers</a></li>
+            <li><a href="/pages/contact.html">Contact</a></li>
+          </ul>
+        </div>
+      </li>
+
+      <li class="mbs-mobile-nav__item">
+        <a href="/pages/pricing.html" class="mbs-mobile-nav__plain-link">Pricing</a>
+      </li>
+
+    </ul>
+  </nav>
+
+  <div class="mbs-mobile-drawer__actions">
+    <a href="/pages/login.html" class="mbs-mobile-btn-login">LOG IN</a>
+    <a href="/pages/contact.html" class="mbs-mobile-btn-demo">REQUEST A DEMO &#8250;</a>
+  </div>
+
+</div><!-- /.mbs-mobile-drawer -->

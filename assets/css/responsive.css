@@ -1,0 +1,557 @@
+/* =============================================================================
+   MedicalBillingStar — RESPONSIVE.CSS
+   Enterprise Front-End Architecture v1.0
+   Layer: Breakpoints · Responsive Overrides · Mobile Layout Adjustments
+   Strategy: Desktop-first for components / Mobile-first for layout system
+   Depends on: base.css, layout.css, components.css, utilities.css
+   ============================================================================= */
+
+
+/* =============================================================================
+   BREAKPOINT REFERENCE GUIDE
+   ─────────────────────────────────────────────────────────────────────────────
+   Name       Width        Devices
+   ─────────────────────────────────────────────────────────────────────────────
+   xs         < 480px      Small phones (iPhone SE, 375px)
+   sm         480–767px    Large phones (iPhone Pro, Galaxy)
+   md         768–1023px   Tablets (iPad, iPad Mini)
+   lg         1024–1279px  Laptops (13" MacBook, small desktop)
+   xl         1280–1439px  Desktop (1080p, 24" monitor)
+   2xl        1440–1919px  Large desktop (1440p monitors)
+   3xl        ≥ 1920px     Ultra-wide / 4K monitors
+   ─────────────────────────────────────────────────────────────────────────────
+   Usage: Always use min-width media queries (progressive enhancement)
+   ============================================================================= */
+
+
+/* =============================================================================
+   1. ROOT TYPOGRAPHY SCALE — Fluid type via clamp() + breakpoint overrides
+   ============================================================================= */
+
+/* Mobile-first root font adjustment */
+@media (max-width: 767px) {
+  :root {
+    --fs-base: 1rem;        /* 16px on mobile (slightly smaller) */
+    --fs-md:   1.0625rem;   /* 17px body large */
+    --container-px: 1rem;   /* Tighter gutter on mobile */
+  }
+}
+
+@media (min-width: 768px) {
+  :root {
+    --fs-base: 1.0625rem;   /* 17px on tablet+ */
+    --container-px: 1.5rem;
+  }
+}
+
+@media (min-width: 1280px) {
+  :root {
+    --container-px: 2rem;
+  }
+}
+
+@media (min-width: 1440px) {
+  :root {
+    --container-px: 2.5rem;
+  }
+}
+
+
+/* =============================================================================
+   2. LARGE SCREEN OPTIMIZATIONS (≥ 1920px)
+   ============================================================================= */
+
+@media (min-width: 1920px) {
+  :root {
+    --fs-base: 1.125rem;    /* Slightly larger type for ultra-wide screens */
+    --space-section: 7rem;  /* More breathing room on big screens */
+  }
+
+  .section {
+    padding-block: var(--space-32);
+  }
+
+  .hero__subtext {
+    max-width: 700px;
+  }
+}
+
+
+/* =============================================================================
+   3. DESKTOP LARGE (1440px – 1919px)
+   ============================================================================= */
+
+@media (min-width: 1440px) {
+
+  .navbar {
+    height: 88px;
+  }
+
+  .section-hero {
+    min-height: 85vh;
+  }
+
+}
+
+
+/* =============================================================================
+   4. DESKTOP (1280px – 1439px) — Primary design target
+   Most layout rules are authored for this width in layout.css
+   ============================================================================= */
+
+@media (min-width: 1280px) {
+
+  /* Wider mega-menu on larger screens */
+  .mega-menu {
+    width: 820px;
+  }
+
+}
+
+
+/* =============================================================================
+   5. LAPTOP (1024px – 1279px)
+   Some grids reduce from 4→3 columns. Nav may tighten.
+   ============================================================================= */
+
+@media (max-width: 1279px) {
+
+  /* 4-col grids become 3-col */
+  .grid-4 {
+    grid-template-columns: repeat(3, 1fr);
+  }
+
+  /* Sidebar layout starts to compress */
+  .grid-sidebar {
+    grid-template-columns: 240px 1fr;
+  }
+
+  .grid-sidebar-right {
+    grid-template-columns: 1fr 240px;
+  }
+
+  .grid-sidebar-wide {
+    grid-template-columns: 280px 1fr;
+  }
+
+  .mega-menu {
+    width: 600px;
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  /* Reduce hero hero padding */
+  .section-hero {
+    padding-block: var(--space-24);
+  }
+
+}
+
+
+/* =============================================================================
+   6. TABLET (768px – 1023px)
+   Major layout shift. 2-col grids, sidebar stacks below.
+   ============================================================================= */
+
+@media (max-width: 1023px) {
+
+  /* ─── Grid adjustments ─── */
+  .grid-3,
+  .grid-4,
+  .grid-5,
+  .grid-6 {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .grid-sidebar,
+  .grid-sidebar-right,
+  .grid-sidebar-wide,
+  .layout-with-sidebar,
+  .layout-with-sidebar-left {
+    grid-template-columns: 1fr;
+  }
+
+  .grid-60-40,
+  .grid-40-60 {
+    grid-template-columns: 1fr;
+  }
+
+  /* ─── Navigation ─── */
+  .nav-toggle {
+    display: flex;
+  }
+
+  .navbar__menu {
+    display: none;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0;
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background-color: var(--color-primary-900);
+    padding: 100px var(--space-lg) var(--space-xl);
+    z-index: var(--z-overlay);
+    overflow-y: auto;
+  }
+
+  .navbar__menu.is-open {
+    display: flex;
+  }
+
+  .navbar__link {
+    width: 100%;
+    padding: var(--space-4) var(--space-md);
+    font-size: var(--fs-lg);
+    color: rgba(255, 255, 255, 0.85);
+    border-radius: var(--border-radius-lg);
+  }
+
+  .navbar__link:hover,
+  .navbar__link.active {
+    background-color: rgba(255, 255, 255, 0.08);
+    color: var(--color-text-inverse);
+  }
+
+  /* ─── Mega menu becomes stacked accordion on tablet ─── */
+  .mega-menu {
+    position: static;
+    transform: none;
+    width: 100%;
+    box-shadow: none;
+    border: none;
+    background-color: rgba(255, 255, 255, 0.05);
+    border-radius: var(--border-radius-lg);
+    padding: var(--space-sm);
+    margin-top: var(--space-2);
+    grid-template-columns: 1fr;
+    display: none;
+  }
+
+  .navbar__item:hover .mega-menu,
+  .navbar__item:focus-within .mega-menu,
+  .navbar__item.is-open .mega-menu {
+    display: grid;
+    animation: none;
+  }
+
+  .mega-menu__title {
+    color: var(--color-text-inverse);
+  }
+
+  .mega-menu__desc {
+    color: rgba(255, 255, 255, 0.55);
+  }
+
+  /* ─── Process steps stack on mobile ─── */
+  .process-steps {
+    flex-direction: column;
+    align-items: center;
+  }
+
+  .process-step:not(:last-child)::after {
+    display: none;
+  }
+
+  /* ─── Section padding reduced ─── */
+  .section {
+    padding-block: var(--space-xl);
+  }
+
+  .section-lg {
+    padding-block: var(--space-xxl);
+  }
+
+  .section-hero {
+    padding-block: var(--space-20);
+    min-height: 60vh;
+  }
+
+}
+
+
+/* =============================================================================
+   7. LARGE MOBILE (480px – 767px)
+   ============================================================================= */
+
+@media (max-width: 767px) {
+
+  /* ─── All grids go to 1 column ─── */
+  .grid-2,
+  .grid-3,
+  .grid-4,
+  .grid-5,
+  .grid-6 {
+    grid-template-columns: 1fr;
+  }
+
+  /* 2-col grid can stay 2-col if small cards work */
+  .grid-auto-sm,
+  .grid-auto-md {
+    grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+  }
+
+  /* ─── Section ─── */
+  .section {
+    padding-block: var(--space-16);
+  }
+
+  .section-sm {
+    padding-block: var(--space-12);
+  }
+
+  .section-hero {
+    padding-block: var(--space-16);
+    min-height: 50vh;
+  }
+
+  /* ─── Section header ─── */
+  .section-header {
+    margin-bottom: var(--space-xl);
+  }
+
+  /* ─── Hero ─── */
+  .hero__actions {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: var(--space-sm);
+  }
+
+  .hero__trust {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: var(--space-sm);
+  }
+
+  /* ─── Buttons ─── */
+  .btn-xl {
+    font-size: var(--fs-md);
+    padding: 0.85em 1.8em;
+  }
+
+  /* ─── Cards ─── */
+  .card__body {
+    padding: var(--space-md);
+  }
+
+  .card--stat .stat-value {
+    font-size: var(--fs-4xl);
+  }
+
+  /* ─── Typography scale down ─── */
+  h1, .h1 {
+    font-size: clamp(var(--fs-3xl), 8vw, var(--fs-4xl));
+  }
+
+  h2, .h2 {
+    font-size: clamp(var(--fs-2xl), 6vw, var(--fs-3xl));
+  }
+
+  /* ─── Feature item stack ─── */
+  .feature-item {
+    gap: var(--space-sm);
+  }
+
+  /* ─── Nav CTA buttons hidden on mobile menu ─── */
+  .navbar__actions .btn {
+    width: 100%;
+    justify-content: center;
+    margin-top: var(--space-md);
+  }
+
+}
+
+
+/* =============================================================================
+   8. SMALL MOBILE (< 480px)
+   ============================================================================= */
+
+@media (max-width: 479px) {
+
+  :root {
+    --container-px: 0.875rem;
+  }
+
+  /* Force single column everywhere */
+  .grid-auto-sm {
+    grid-template-columns: 1fr;
+  }
+
+  /* Compact section padding */
+  .section {
+    padding-block: var(--space-12);
+  }
+
+  .section-hero {
+    padding-block: var(--space-12);
+    min-height: auto;
+  }
+
+  /* Prevent oversized hero text */
+  h1, .h1 {
+    font-size: clamp(var(--fs-2xl), 7vw, var(--fs-3xl));
+    letter-spacing: var(--ls-tight);
+  }
+
+  h2, .h2 {
+    font-size: clamp(var(--fs-xl), 6vw, var(--fs-2xl));
+  }
+
+  h3, .h3 {
+    font-size: var(--fs-xl);
+  }
+
+  /* Stack button group vertically */
+  .hero__actions {
+    width: 100%;
+  }
+
+  .hero__actions .btn {
+    width: 100%;
+    justify-content: center;
+  }
+
+  /* Compact card padding */
+  .card__body,
+  .card--service,
+  .card--testimonial {
+    padding: var(--space-md);
+  }
+
+  /* Smaller process step numbers */
+  .process-step__number {
+    width: 42px;
+    height: 42px;
+    font-size: var(--fs-base);
+  }
+
+}
+
+
+/* =============================================================================
+   9. RESPONSIVE DISPLAY UTILITIES
+   Show/hide elements at specific breakpoints
+   ============================================================================= */
+
+/* Hidden at specific breakpoints */
+@media (max-width: 479px)  { .hide-xs  { display: none !important; } }
+@media (max-width: 767px)  { .hide-sm  { display: none !important; } }
+@media (max-width: 1023px) { .hide-md  { display: none !important; } }
+@media (max-width: 1279px) { .hide-lg  { display: none !important; } }
+
+/* Show only at specific breakpoints */
+@media (min-width: 480px)  { .show-sm  { display: block !important; } }
+@media (min-width: 768px)  { .show-md  { display: block !important; } }
+@media (min-width: 1024px) { .show-lg  { display: block !important; } }
+@media (min-width: 1280px) { .show-xl  { display: block !important; } }
+
+/* Mobile only */
+@media (min-width: 768px) {
+  .mobile-only { display: none !important; }
+}
+
+/* Desktop only */
+@media (max-width: 767px) {
+  .desktop-only { display: none !important; }
+}
+
+/* Tablet only */
+@media (max-width: 767px), (min-width: 1024px) {
+  .tablet-only { display: none !important; }
+}
+
+
+/* =============================================================================
+   10. RESPONSIVE TYPOGRAPHY UTILITIES
+   ============================================================================= */
+
+/* Center text on mobile, left-align on desktop */
+@media (max-width: 767px) {
+  .text-sm-center { text-align: center; }
+  .text-sm-left   { text-align: left; }
+}
+
+@media (min-width: 768px) {
+  .text-md-left   { text-align: left; }
+  .text-md-center { text-align: center; }
+  .text-md-right  { text-align: right; }
+}
+
+/* Section header aligns center on mobile regardless of desktop setting */
+@media (max-width: 767px) {
+  .section-header.align-left {
+    text-align: center;
+  }
+
+  .section-header.align-left .section-subtitle {
+    margin-inline: auto;
+  }
+}
+
+
+/* =============================================================================
+   11. RESPONSIVE FLEX UTILITIES
+   ============================================================================= */
+
+@media (max-width: 767px) {
+  .flex-sm-col   { flex-direction: column; }
+  .flex-sm-wrap  { flex-wrap: wrap; }
+}
+
+@media (max-width: 1023px) {
+  .flex-md-col   { flex-direction: column; }
+  .flex-md-wrap  { flex-wrap: wrap; }
+}
+
+
+/* =============================================================================
+   12. PRINT STYLES
+   ============================================================================= */
+
+@media print {
+  .site-header,
+  .site-footer,
+  .announcement-bar,
+  .nav-toggle,
+  .btn,
+  .tag {
+    display: none !important;
+  }
+
+  body {
+    font-size: 12pt;
+    color: #000;
+    background: #fff;
+  }
+
+  .container {
+    max-width: 100%;
+    padding: 0;
+  }
+
+  h1 { font-size: 24pt; }
+  h2 { font-size: 20pt; }
+  h3 { font-size: 16pt; }
+
+  a[href]::after {
+    content: " (" attr(href) ")";
+    font-size: 10pt;
+    color: #555;
+  }
+
+  .card {
+    break-inside: avoid;
+    box-shadow: none;
+    border: 1px solid #ccc;
+  }
+
+  .section {
+    padding-block: 1cm;
+  }
+}
+
+
+/* =============================================================================
+   END responsive.css
+   ============================================================================= */

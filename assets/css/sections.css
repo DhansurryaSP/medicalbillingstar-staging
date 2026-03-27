@@ -1,0 +1,358 @@
+/* =============================================================================
+   MedicalBillingStar — sections.css
+   Page sections below the hero banner
+   Namespace: .mbs-section · .mbs-services · etc.
+   ============================================================================= */
+
+
+/* =============================================================================
+   SECTION TOKENS
+   ============================================================================= */
+
+:root {
+  /* — Section spacing — */
+  --sec-py:                 clamp(5rem, 10vh, 8rem);
+  --sec-px:                 clamp(1.5rem, 4vw, 3.5rem);
+  --sec-max-width:          1320px;
+
+  /* — Typography — */
+  --sec-eyebrow-size:       0.75rem;
+  --sec-eyebrow-weight:     700;
+  --sec-eyebrow-tracking:   0.10em;
+  --sec-eyebrow-color:      #B8602A;
+
+  --sec-heading-font:       'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+  --sec-heading-color:      #1A1714;
+  --sec-heading-weight:     500;
+
+  --sec-body-color:         #4A4540;
+  --sec-body-light:         #6B655E;
+
+  --sec-border-color:       rgba(0, 0, 0, 0.06);
+  --sec-border-color-hover: rgba(0, 0, 0, 0.12);
+
+  /* — Accent — */
+  --sec-accent:             #B8602A;
+  --sec-accent-hover:       #A35424;
+
+  /* — Animation — */
+  --sec-ease:               cubic-bezier(0.22, 0.68, 0.00, 1.0);
+}
+
+
+/* =============================================================================
+   SECTION BASE — Reusable wrapper
+   ============================================================================= */
+
+.mbs-section {
+  padding-block: var(--sec-py);
+  padding-inline: var(--sec-px);
+}
+
+.mbs-section__inner {
+  max-width: var(--sec-max-width);
+  margin-inline: auto;
+}
+
+
+/* =============================================================================
+   SERVICES SECTION
+   Two-column layout: left intro · right numbered service rows
+   ============================================================================= */
+
+.mbs-services {
+  background-color: #ffffff;
+}
+
+.mbs-services__grid {
+  display: grid;
+  grid-template-columns: minmax(280px, 420px) 1fr;
+  gap: clamp(3rem, 6vw, 6rem);
+  align-items: start;
+}
+
+
+/* ─── Left column: Intro ──────────────────────────────── */
+
+.mbs-services__intro {
+  position: sticky;
+  top: calc(var(--mbs-header-height, 68px) + 2rem);
+}
+
+.mbs-services__eyebrow {
+  display: block;
+  font-size: var(--sec-eyebrow-size);
+  font-weight: var(--sec-eyebrow-weight);
+  letter-spacing: var(--sec-eyebrow-tracking);
+  text-transform: uppercase;
+  color: var(--sec-eyebrow-color);
+  margin-bottom: 1.5rem;
+  -webkit-font-smoothing: antialiased;
+}
+
+.mbs-services__heading {
+  font-family: var(--sec-heading-font);
+  font-size: clamp(2rem, 3.5vw, 2.75rem);
+  font-weight: var(--sec-heading-weight);
+  line-height: 1.15;
+  letter-spacing: -0.025em;
+  color: var(--sec-heading-color);
+  margin: 0 0 1.5rem 0;
+}
+
+.mbs-services__desc {
+  font-size: 1rem;
+  line-height: 1.7;
+  color: var(--sec-body-color);
+  margin: 0 0 2.5rem 0;
+  max-width: 380px;
+}
+
+/* "View All Services →" link */
+.mbs-services__cta {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 0.9375rem;
+  font-weight: 600;
+  color: var(--sec-accent);
+  text-decoration: none;
+  transition:
+    color 220ms var(--sec-ease),
+    gap 280ms var(--sec-ease);
+}
+
+.mbs-services__cta:hover {
+  color: var(--sec-accent-hover);
+  gap: 12px;
+}
+
+.mbs-services__cta-arrow {
+  display: inline-flex;
+  font-size: 1.125rem;
+  transition: transform 280ms var(--sec-ease);
+}
+
+.mbs-services__cta:hover .mbs-services__cta-arrow {
+  transform: translateX(2px);
+}
+
+
+/* ─── Right column: Service rows ──────────────────────── */
+
+.mbs-services__list {
+  display: flex;
+  flex-direction: column;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+/* Individual service row */
+.mbs-services__item {
+  display: grid;
+  grid-template-columns: 40px 1fr auto;
+  gap: 0 clamp(1rem, 2vw, 1.75rem);
+  align-items: start;
+  padding-block: clamp(1.75rem, 3vh, 2.25rem);
+  border-top: 1px solid var(--sec-border-color);
+  cursor: pointer;
+  transition:
+    background-color 300ms var(--sec-ease);
+}
+
+.mbs-services__item:last-child {
+  border-bottom: 1px solid var(--sec-border-color);
+}
+
+.mbs-services__item:hover {
+  background-color: rgba(0, 0, 0, 0.015);
+}
+
+/* Row number (01, 02, etc.) */
+.mbs-services__num {
+  font-size: 0.8125rem;
+  font-weight: 400;
+  color: rgba(0, 0, 0, 0.30);
+  padding-top: 3px;
+  line-height: 1;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* Content: title + description */
+.mbs-services__item-content {
+  display: flex;
+  flex-direction: column;
+  gap: 0.625rem;
+}
+
+.mbs-services__item-title {
+  font-size: clamp(1.125rem, 1.8vw, 1.375rem);
+  font-weight: 600;
+  color: var(--sec-heading-color);
+  letter-spacing: -0.015em;
+  line-height: 1.25;
+  margin: 0;
+  transition: color 220ms var(--sec-ease);
+}
+
+.mbs-services__item:hover .mbs-services__item-title {
+  color: #000000;
+}
+
+.mbs-services__item-desc {
+  font-size: 0.9375rem;
+  line-height: 1.6;
+  color: var(--sec-body-light);
+  margin: 0;
+  max-width: 560px;
+}
+
+/* Arrow button (right side) */
+.mbs-services__item-arrow {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  border: 1px solid var(--sec-border-color);
+  background: transparent;
+  color: rgba(0, 0, 0, 0.35);
+  font-size: 1.125rem;
+  cursor: pointer;
+  flex-shrink: 0;
+  margin-top: 2px;
+  transition:
+    border-color 260ms var(--sec-ease),
+    color 260ms var(--sec-ease),
+    background-color 260ms var(--sec-ease),
+    transform 260ms var(--sec-ease);
+}
+
+.mbs-services__item:hover .mbs-services__item-arrow {
+  border-color: var(--sec-accent);
+  color: var(--sec-accent);
+  background-color: rgba(184, 96, 42, 0.06);
+  transform: translateX(3px);
+}
+
+/* Description spans across cols 2–3 on mobile (handled in responsive) */
+
+
+/* ─── Scroll-reveal animation ──────────────────────────── */
+
+.mbs-services__intro,
+.mbs-services__item {
+  opacity: 0;
+  transform: translateY(24px);
+  transition:
+    opacity 600ms var(--sec-ease),
+    transform 600ms var(--sec-ease),
+    background-color 300ms var(--sec-ease);
+}
+
+.mbs-services__intro.is-visible,
+.mbs-services__item.is-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* Stagger service items */
+.mbs-services__item:nth-child(1).is-visible { transition-delay: 0ms; }
+.mbs-services__item:nth-child(2).is-visible { transition-delay: 80ms; }
+.mbs-services__item:nth-child(3).is-visible { transition-delay: 160ms; }
+.mbs-services__item:nth-child(4).is-visible { transition-delay: 240ms; }
+.mbs-services__item:nth-child(5).is-visible { transition-delay: 320ms; }
+.mbs-services__item:nth-child(6).is-visible { transition-delay: 400ms; }
+
+
+/* =============================================================================
+   RESPONSIVE — TABLET (≤ 1024px)
+   ============================================================================= */
+
+@media (max-width: 1024px) {
+
+  .mbs-services__grid {
+    grid-template-columns: 1fr;
+    gap: 3rem;
+  }
+
+  .mbs-services__intro {
+    position: static;
+    max-width: 520px;
+  }
+
+  .mbs-services__desc {
+    max-width: 100%;
+  }
+}
+
+
+/* =============================================================================
+   RESPONSIVE — MOBILE (≤ 768px)
+   ============================================================================= */
+
+@media (max-width: 768px) {
+
+  .mbs-services__heading {
+    font-size: clamp(1.625rem, 6vw, 2.25rem);
+  }
+
+  .mbs-services__item {
+    grid-template-columns: 32px 1fr 36px;
+    gap: 0 1rem;
+    padding-block: 1.5rem;
+  }
+
+  .mbs-services__item-title {
+    font-size: 1.0625rem;
+  }
+
+  .mbs-services__item-desc {
+    font-size: 0.875rem;
+  }
+
+  .mbs-services__item-arrow {
+    width: 36px;
+    height: 36px;
+    font-size: 1rem;
+  }
+}
+
+
+/* =============================================================================
+   RESPONSIVE — SMALL MOBILE (≤ 480px)
+   ============================================================================= */
+
+@media (max-width: 480px) {
+
+  .mbs-services__item {
+    grid-template-columns: 1fr auto;
+    gap: 0.5rem 1rem;
+  }
+
+  .mbs-services__num {
+    display: none;
+  }
+}
+
+
+/* =============================================================================
+   REDUCED MOTION
+   ============================================================================= */
+
+@media (prefers-reduced-motion: reduce) {
+
+  .mbs-services__intro,
+  .mbs-services__item {
+    opacity: 1 !important;
+    transform: none !important;
+    transition: background-color 300ms var(--sec-ease) !important;
+  }
+}
+
+
+/* =============================================================================
+   END sections.css
+   ============================================================================= */
